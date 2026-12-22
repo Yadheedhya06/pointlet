@@ -146,13 +146,14 @@ export class Notice {
       }
     })
     const html = `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
-    <style>body{overflow:hidden;margin:10px;font:550 14px/20px -apple-system,system-ui;text-align:center}
-    a{display:block;position:relative;overflow:hidden;border-radius:21px;color:#86efb3;background:#172822;padding:12px;
-    box-shadow:0 4px 10px #07130f36;text-decoration:none}
-    a:after{position:absolute;content:"";bottom:0;left:0;right:0;height:3px;background:#5de699;transform-origin:center}
+    <style>body{overflow:hidden;margin:10px;font:600 13px/20px -apple-system,system-ui;text-align:center}
+    a{display:block;position:relative;overflow:hidden;border-radius:10px;color:#F7EDF2;background:#211921;padding:12px;
+    box-shadow:0 14px 36px -10px rgb(0 0 0 / .55),0 2px 6px rgb(0 0 0 / .35);text-decoration:none}
+    a[href]:before{content:'✓';color:#5ED393;margin-right:8px}
+    a:after{position:absolute;content:"";bottom:0;left:0;right:0;height:3px;background:#5ED393;transform-origin:center}
     img{display:block;width:100%;height:${image?.height}px;object-fit:contain;border-radius:10px;margin-bottom:10px}
-    a[href]{background:#1e232a;color:white;text-align:left;font-size:13px}
-    span{float:right;color:#bed2ff}a[href]:hover span{text-decoration:underline}
+    a[href]{background:#211921;color:#F7EDF2;text-align:left;font-size:13px}
+    span{float:right;color:#F7EDF2}a[href]:hover span{text-decoration:underline}
     @media(prefers-reduced-motion:no-preference){
     a{animation:appear .36s cubic-bezier(.16,1,.3,1) both}
     a:after{animation:split .78s cubic-bezier(.16,1,.3,1) both}

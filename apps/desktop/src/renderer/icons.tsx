@@ -2,8 +2,7 @@ const paths = {
   capture: 'M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4',
   Home: 'm3 10 9-7.5 9 7.5v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z',
   Projects: 'M2 8V6a2 2 0 0 1 2-2h5l2.5 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8zm0 2h20',
-  Skills:
-    'm10 4 1.5 4.8a3 3 0 0 0 1.9 1.9L18 12l-4.6 1.5a3 3 0 0 0-1.9 1.9L10 20l-1.5-4.6a3 3 0 0 0-1.9-1.9L2 12l4.6-1.3a3 3 0 0 0 1.9-1.9L10 4zM19 2v6m-3-3h6m-3 12v4m-2-2h4',
+  Skills: 'M3 4h6a4 4 0 0 1 3 2 4 4 0 0 1 3-2h6v15h-6a4 4 0 0 0-3 2 4 4 0 0 0-3-2H3zM12 6v15',
   Plugins:
     'M9 4a3 3 0 0 1 6 0v1h3a1 1 0 0 1 1 1v4h1a3 3 0 0 1 0 6h-1v4a1 1 0 0 1-1 1h-4v-1a3 3 0 0 0-6 0v1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5z',
   Upgrade: 'm3 14 9-9 9 9m-15 5 6-6 6 6',
@@ -44,22 +43,20 @@ export function Icon({ name, size = 18 }: { name: keyof typeof paths; size?: num
 }
 export function Mark() {
   return (
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#3367e8" />
-      <path
-        d="M7 13V9a2 2 0 0 1 2-2h4M19 7h4a2 2 0 0 1 2 2v4M7 19v4a2 2 0 0 0 2 2h4"
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <rect
+        x="3"
+        y="3"
+        width="17"
+        height="17"
+        rx="2"
         fill="none"
-        stroke="white"
-        strokeWidth="2.2"
+        stroke="var(--pink)"
+        strokeWidth="2"
+        strokeDasharray="2 3"
         strokeLinecap="round"
       />
-      <path
-        d="m12.6 12.6 13.2 4.7-5 2.1 4.2 4.2-1.8 1.8-4.2-4.2-1.9 5z"
-        fill="white"
-        stroke="white"
-        strokeWidth=".9"
-        strokeLinejoin="round"
-      />
+      <path d="m15 14 8 3-3 1.5-1.5 4z" fill="var(--pink)" />
     </svg>
   )
 }

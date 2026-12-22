@@ -70,3 +70,9 @@ SOFTWARE.
 ## Template rendering
 
 [MiniJinja for JavaScript 3.1.0](https://www.npmjs.com/package/minijinja-js/v/3.1.0) by Armin Ronacher is distributed under [Apache 2.0](https://github.com/mitsuhiko/minijinja/blob/main/LICENSE). The pnpm lockfile pins the npm distribution and integrity hash.
+
+## Funnel Display
+
+Copyright 2023 The Funnel Project Authors (https://github.com/Dicotype/Funnel).
+
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org

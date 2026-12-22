@@ -126,13 +126,13 @@ class Dashes:NSView {
     var selection: CGRect?
 
     override func draw(_ rect:NSRect){
-        NSColor(calibratedRed:0.15,green:0.4,blue:0.92,alpha:0.08).setFill()
+        NSColor(calibratedRed:0.96,green:0.18,blue:0.53,alpha:0.08).setFill()
         let path=NSBezierPath(roundedRect:(selection ?? bounds).insetBy(dx:1,dy:1),xRadius:5,yRadius:5)
         if review {
             NSColor(calibratedRed:0.97, green:0.18, blue:0.53, alpha:1).setStroke()
         } else {
             path.fill()
-            NSColor.systemBlue.setStroke()
+            NSColor(calibratedRed: 0.97, green: 0.18, blue: 0.53, alpha: 1).setStroke()
         }
         path.setLineDash([4,3],count:2,phase:0);path.lineWidth=1.5;path.stroke()
     }

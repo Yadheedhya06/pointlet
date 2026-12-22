@@ -16,7 +16,7 @@ import opencode from './brands/opencode.svg'
 import copilot from './brands/githubcopilot.svg'
 import muse from './brands/muse-color.svg'
 const effortName = (s: string) => (s === 'xhigh' ? 'Extra High' : s.charAt(0).toUpperCase() + s.slice(1))
-function Logo({ provider }: { provider: Choice['provider'] }) {
+export function Logo({ provider }: { provider: Choice['provider'] }) {
   if (provider === 'acp' || provider === 'fx')
     return <span className="providerLogo">{provider === 'acp' ? 'ACP' : 'fx'}</span>
   return (
@@ -153,6 +153,13 @@ export function Chooser({ v, send, focus }: Props & { focus: () => void }) {
                     ))}
                 </div>
                 <div className="options" key={provider}>
+                  {v.checking && (
+                    <div aria-hidden="true">
+                      <div className="skeleton" />
+                      <div className="skeleton" />
+                      <div className="skeleton" />
+                    </div>
+                  )}
                   {!visible.length && (
                     <p>
                       {search
@@ -160,7 +167,7 @@ export function Chooser({ v, send, focus }: Props & { focus: () => void }) {
                         : v.availability[provider ?? current?.provider ?? 'codex'] === 'Ready'
                           ? 'No matching models'
                           : v.availability[provider ?? current?.provider ?? 'codex'] +
-                            ' · ' +
+                            ', ' +
                             names[provider ?? current?.provider ?? 'codex']}
                     </p>
                   )}
@@ -187,7 +194,7 @@ export function Chooser({ v, send, focus }: Props & { focus: () => void }) {
               model &&
               current && (
                 <div className="options effort">
-                  <small>Reasoning · {model.name}</small>
+                  <small>Reasoning, {model.name}</small>
                   {model.efforts.length ? (
                     model.efforts.map((e) => (
                       <button
@@ -235,7 +242,7 @@ export function Progress({ v, send, errors }: Props & { errors: Record<string, s
   const status =
     v.search ||
     (v.busy && v.visual && r?.state !== 'cancelling' && r?.state !== 'undoing'
-      ? 'No project linked · Creating preview…'
+      ? 'No project linked, creating preview…'
       : v.busy
         ? r?.state === 'undoing'
           ? 'Restoring changes…'
@@ -299,6 +306,7 @@ export function Progress({ v, send, errors }: Props & { errors: Record<string, s
             data-action="deploy"
             disabled={!!v.changing}
             aria-disabled={!v.deployable}
+            data-busy={v.changing === 'deploy'}
             title={
               v.deployable ? 'Apply to ' + v.destination : 'Project not found. Link a folder to deploy.'
             }
@@ -326,7 +334,11 @@ export function Progress({ v, send, errors }: Props & { errors: Record<string, s
       className={
         'progressBox' +
         (v.busy ? ' working' : '') +
-        (code === 'DEPLOY_SENT' ? ' success' : code ? ' warning' : '')
+        (code === 'DEPLOY_SENT' || r?.state === 'accepted' || r?.state === 'undone'
+          ? ' success'
+          : code
+            ? ' warning'
+            : '')
       }
     >
       <div className="progressLine">
@@ -436,6 +448,7 @@ export function Activity({ v, send, errors }: Props & { errors: Record<string, s
     return (
       <button
         className="orb"
+        data-error={!!first.error && !running}
         key={serial}
         aria-label={'View changes · ' + title}
         onPointerEnter={() => change('wide')}

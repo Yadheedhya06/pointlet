@@ -1,4 +1,4 @@
-import { names } from './chooser'
+import { names, Logo } from './chooser'
 import { useEffect, useState, useRef, type ReactNode } from 'react'
 import type { View } from '../main/desktop'
 import type { Preferences } from '../main/preferences'
@@ -37,6 +37,11 @@ type Props = {
   send: (action: string, value?: string) => Promise<void>
   errors: Record<string, string>
   children: ReactNode
+}
+function ToolLogo({ name }: { name: string }) {
+  const provider = Object.entries(names).find(([, label]) => label === name)?.[0] as
+    keyof typeof names | undefined
+  return provider ? <Logo provider={provider} /> : <>{name.slice(0, 1)}</>
 }
 function Gesture() {
   return (
@@ -122,7 +127,7 @@ function FindSite({ v }: { v: View }) {
             <div className="stretch">
               <b>{m.repo || m.reason}</b>
               <small>
-                {m.folder || 'GitHub'} · {m.reason}
+                {m.folder || 'GitHub'}, {m.reason}
               </small>
             </div>
             <button disabled={busy || v.draft} onClick={() => void connect(m.key)}>
@@ -200,7 +205,7 @@ function LocalList({ kind }: { kind: 'skills' | 'plugins' }) {
               {x.name}
               <small>
                 {x.source}
-                {!x.active ? ' · Cached' : ''}
+                {!x.active ? ', Cached' : ''}
               </small>
             </span>
             <span className="muted">{x.provider}</span>
@@ -230,7 +235,12 @@ export function Shell({ v, send, errors, children }: Props) {
   const [tools, setTools] = useState<Tool[]>([])
   const [scanning, scan] = useState(false)
   const [task, pick] = useState<Task>('layout')
-  const [notice, tell] = useState('')
+  const [notice, setNotice] = useState('')
+  const [noticeTone, setNoticeTone] = useState<'ok' | 'warn' | 'danger'>('warn')
+  function tell(message: string, tone: 'ok' | 'warn' | 'danger' = 'warn') {
+    setNotice(message)
+    setNoticeTone(tone)
+  }
   const [saving, saveBusy] = useState(false)
   const scroller = useRef<HTMLElement>(null)
   const settings = window.pointlet.settings
@@ -239,7 +249,7 @@ export function Shell({ v, send, errors, children }: Props) {
     try {
       setTools(await settings(manual ? 'refresh' : 'tools'))
     } catch {
-      tell('Couldn’t check installed tools. Reopen Pointlet and try again.')
+      tell('Couldn’t check installed tools. Reopen Pointlet and try again.', 'danger')
     } finally {
       scan(false)
     }
@@ -247,7 +257,9 @@ export function Shell({ v, send, errors, children }: Props) {
   useEffect(() => {
     if (!v.route.serial) return
     go(v.route.page)
-    void settings('read').then(setData, () => tell('Couldn’t load settings. Reopen Pointlet to retry.'))
+    void settings('read').then(setData, () =>
+      tell('Couldn’t load settings. Reopen Pointlet to retry.', 'danger'),
+    )
     if (v.live && v.route.page === 'Home') void refresh()
   }, [v.route.serial])
   useEffect(() => {
@@ -259,9 +271,9 @@ export function Shell({ v, send, errors, children }: Props) {
     saveBusy(true)
     try {
       setData(await settings('save', prefs))
-      tell('Saved on this Mac.')
+      tell('Saved on this Mac.', 'ok')
     } catch {
-      tell('Couldn’t save. Check your text and wait for any active edit to finish.')
+      tell('Couldn’t save. Check your text and wait for any active edit to finish.', 'danger')
     } finally {
       saveBusy(false)
     }
@@ -313,7 +325,6 @@ export function Shell({ v, send, errors, children }: Props) {
       {!v.review && (
         <button data-action="open" onClick={() => send('open')}>
           Open preview
-          <Icon name="external" size={14} />
         </button>
       )}
     </div>
@@ -353,7 +364,7 @@ export function Shell({ v, send, errors, children }: Props) {
       <aside>
         <div className="brand">
           <Mark />
-          Pointlet
+          pointlet
         </div>
         <nav aria-label="Pointlet">{menu.slice(0, -1).map(link)}</nav>
         <nav aria-label="Preferences">{link('Settings')}</nav>
@@ -384,8 +395,18 @@ export function Shell({ v, send, errors, children }: Props) {
           </button>
         </div>
         <div className="content">
+          {!data && !notice && (page === 'Profile' || page === 'Skills') && (
+            <div className="group" aria-label="Loading settings">
+              <div className="skeleton" />
+              <div className="skeleton" />
+              <div className="skeleton" />
+            </div>
+          )}
           {page === 'Home' && (
             <>
+              <p className="homeInstruction">
+                Hold <Gesture /> and drag in any window to select.
+              </p>
               <div className="group">
                 {account}
                 {gesture}
@@ -402,7 +423,7 @@ export function Shell({ v, send, errors, children }: Props) {
                   <Icon name="capture" />
                   <span className="stretch">Screenshots</span>
                   <span className="shotPath">
-                    {v.screenshotFolder.replace(/^\/Users\/[^/]+\//, '~/')}
+                    <bdi>{v.screenshotFolder.replace(/^\/Users\/[^/]+\//, '~/')}</bdi>
                   </span>
                   <Icon name="next" size={15} />
                 </button>
@@ -435,12 +456,12 @@ export function Shell({ v, send, errors, children }: Props) {
                       <img src={tool.icon} alt="" />
                     ) : (
                       <span className="toolFallback">
-                        <Icon name="code" />
+                        <ToolLogo name={tool.name} />
                       </span>
                     )}
                     <b className="stretch">{tool.name}</b>
                     <span className="plan">{tool.plan || (!i && !v.live ? 'No account used' : '')}</span>
-                    <span className="connection">
+                    <span className="connection" data-status={tool.status}>
                       {tool.name === v.provider.split(' · ')[0] && v.ready ? (
                         <>
                           <Dot active={true} />
@@ -491,13 +512,15 @@ export function Shell({ v, send, errors, children }: Props) {
                       {m.key}
                       <small>
                         {m.localPath + (m.appRoot === '.' ? '' : '/' + m.appRoot)}
-                        {m.repo ? ' · ' + m.repo : ''}
+                        {m.repo ? ', ' + m.repo : ''}
                       </small>
                     </span>
                     <button
                       disabled={v.busy}
                       onClick={() =>
-                        void settings('unlink', m.key).catch(() => tell('Couldn’t unlink this project.'))
+                        void settings('unlink', m.key).catch(() =>
+                          tell('Couldn’t unlink this project.', 'danger'),
+                        )
                       }
                     >
                       Unlink
@@ -517,7 +540,7 @@ export function Shell({ v, send, errors, children }: Props) {
                           ? 'Website reference'
                           : v.framework === 'custom'
                             ? 'Static site'
-                            : 'React · Vite'}
+                            : 'React and Vite'}
                       </span>
                     </div>
                     <div className="row">
@@ -525,7 +548,7 @@ export function Shell({ v, send, errors, children }: Props) {
                     </div>
                     <details className="rowDetail">
                       <summary>Isolated working folder</summary>
-                      <p>{v.workspace}</p>
+                      <p className="data">{v.workspace}</p>
                     </details>
                   </div>
                   <p className="hint">
@@ -578,7 +601,9 @@ export function Shell({ v, send, errors, children }: Props) {
                   <div className="row">
                     <span className="stretch">Screen capture and Accessibility</span>
                     {v.permissions.screen && v.permissions.accessibility ? (
-                      'Enabled'
+                      <span className="enabled">
+                        <Dot active={true} /> Enabled
+                      </span>
                     ) : (
                       <button onClick={() => void send('permissions')}>Open Settings</button>
                     )}
@@ -596,7 +621,7 @@ export function Shell({ v, send, errors, children }: Props) {
                   <Icon name="keyboard" />
                   Select with keyboard
                   <span className="value">
-                    <Icon name="external" size={16} />
+                    <Icon name="next" size={16} />
                   </span>
                 </button>
               </div>
@@ -696,7 +721,7 @@ export function Shell({ v, send, errors, children }: Props) {
                     remove.
                   </small>
                   <button className="primary" type="submit" disabled={editorDisabled}>
-                    Save skill
+                    Save
                   </button>
                 </div>
               </form>
@@ -736,10 +761,7 @@ export function Shell({ v, send, errors, children }: Props) {
                 These integrations run with the connected project. Other tools detected on your Mac have
                 no access to your selections.
               </p>
-              <button onClick={() => go('Projects')}>
-                View project
-                <Icon name="next" size={14} />
-              </button>
+              <button onClick={() => go('Projects')}>View project</button>
             </>
           )}
           {page === 'Upgrade' && (
@@ -772,7 +794,11 @@ export function Shell({ v, send, errors, children }: Props) {
             </>
           )}
           {(notice || issue) && (
-            <p role="status" className="notice">
+            <p
+              role="status"
+              className="notice"
+              data-tone={notice ? noticeTone : v.issue === 'EXPORTED' ? 'ok' : 'warn'}
+            >
               {notice || issue}
             </p>
           )}

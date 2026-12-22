@@ -17,7 +17,7 @@ export function windowFor(prompt = false) {
     transparent: prompt,
     hasShadow: !prompt,
     roundedCorners: !prompt,
-    backgroundColor: prompt ? '#00000000' : '#f6f7f8',
+    backgroundColor: prompt ? '#00000000' : '#FBF5F8',
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
