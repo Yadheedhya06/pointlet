@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FBF5F8" />
+    <meta
+      name="description"
+      content="Hold S, drag a box and say what should change. Pointlet hands your selection to Codex or Claude Code, then shows the edit where you pointed."
+    />
+    <title>Pointlet — point at what should change</title>
+    <link rel="canonical" href="https://pointlet.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pointlet" />
+    <meta property="og:url" content="https://pointlet.app/" />
+    <meta property="og:title" content="Pointlet — point at what should change" />
+    <meta
+      property="og:description"
+      content="Hold S, drag a box and say what should change. Pointlet hands your selection to Codex or Claude Code, then shows the edit where you pointed."
+    />
+    <meta property="og:image" content="https://pointlet.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The Pointlet page beside a sample dashboard: a pink frame around one card and a bar offering Screenshot, Retry, Keep and Deploy."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:," />
+    <link
+      rel="preload"
+      href="fonts/FunnelDisplay-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link
+      rel="preload"
+      href="fonts/FunnelSans-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#" class="brand" aria-label="Pointlet home"
+          ><span class="wordmark" aria-label="pointlet"
+            >po<span class="wordmark-i">ı</span>ntlet</span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <a class="text-link" href="#how">How it works</a
+          ><a class="text-link" href="#product-managers">Product managers</a
+          ><a class="text-link" href="#designers">Designers</a
+          ><a class="text-link" href="#developers">Developers</a>
+        </nav>
+        <a class="button nav-cta" href="https://github.com/Yadheedhya06/pointlet"
+          ><span>Get Pointlet</span></a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="hero-story">
+        <section class="hero container" aria-labelledby="hero-heading">
+          <div class="hero-copy">
+            <h1 id="hero-heading">Hold S, drag a box and say what should change.</h1>
+            <div class="hero-details">
+              <p>
+                Pointlet lives in your Mac menu bar. It hands your selection to Codex or Claude Code, the
+                agent edits a separate copy of your code, and the result appears right where you pointed.
+              </p>
+              <div class="hero-actions">
+                <a class="button primary hero-cta" href="https://github.com/Yadheedhya06/pointlet"
+                  ><span>Get Pointlet for Mac</span></a
+                ><a class="text-link" href="#how">See how it works</a>
+              </div>
+              <p class="requirements">Open source under the MIT licence, for macOS 14 or newer.</p>
+            </div>
+          </div>
+        </section>
+        <div class="scene-track">
+          <div class="scene-pin">
+            <div
+              class="stage-space"
+              role="img"
+              aria-label="Pointlet selects an Orbit usage card in a floating browser, asks for a compact layout and previews the change."
+            >
+              <div class="stage" data-state="4" aria-hidden="true">
+                <div class="browser-body">
+                  <div class="window-chrome">
+                    <span class="window-dots"><i></i><i></i><i></i></span
+                    ><span class="address">orbit.example/usage</span><span class="chrome-end">+</span>
+                  </div>
+                </div>
+                <div class="orbit-sidebar raised">
+                  <div class="orbit-word">orbit<span></span></div>
+                  <div>Overview</div>
+                  <div class="selected">Usage</div>
+                  <div>Keys</div>
+                  <div>Billing</div>
+                  <div>Settings</div>
+                  <span class="sidebar-bottom">Workspace settings</span>
+                </div>
+                <div class="orbit-heading raised">
+                  <strong>Usage</strong>
+                  <div class="period">
+                    <span>Day</span><span>Week</span><span class="selected">Month</span>
+                  </div>
+                </div>
+                <div class="stat-card target-card raised">
+                  <div class="stat-label">Monthly requests</div>
+                  <div class="stat-value">418,206</div>
+                  <span class="stat-change">↑ 8.9% vs November</span
+                  ><svg class="sparkline" viewBox="0 0 200 54">
+                    <path
+                      d="M0 45 12 40 24 44 36 29 48 35 60 20 72 29 84 23 96 29 108 16 120 24 132 14 144 20 156 9 168 15 180 8 200 2"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="stat-card latency-card raised">
+                  <div class="stat-label">Median latency</div>
+                  <div class="stat-value">182 <small>ms</small></div>
+                  <span class="stat-change">↓ 6 ms</span>
+                </div>
+                <div class="stat-card error-card raised">
+                  <div class="stat-label">Error rate</div>
+                  <div class="stat-value">0.42<small>%</small></div>
+                  <span class="stat-change neutral-change">↑ 0.05 pt</span>
+                </div>
+                <div class="chart-card raised">
+                  <strong>Requests by day</strong><span class="chart-total">December</span>
+                  <div class="chart-body">
+                    <div class="axis-y"><span>20k</span><span>10k</span><span>0</span></div>
+                    <div class="bars">
+                      <i style="--bar: 38%" data-date="Dec 1" data-value="7600"></i
+                      ><i style="--bar: 48%" data-date="Dec 2" data-value="9600"></i
+                      ><i style="--bar: 42%" data-date="Dec 3" data-value="8400"></i
+                      ><i style="--bar: 60%" data-date="Dec 4" data-value="12000"></i
+                      ><i style="--bar: 54%" data-date="Dec 5" data-value="10800"></i
+                      ><i style="--bar: 48%" data-date="Dec 6" data-value="9600"></i
+                      ><i style="--bar: 66%" data-date="Dec 7" data-value="13200"></i
+                      ><i style="--bar: 58%" data-date="Dec 8" data-value="11600"></i
+                      ><i style="--bar: 46%" data-date="Dec 9" data-value="9200"></i
+                      ><i style="--bar: 63%" data-date="Dec 10" data-value="12600"></i
+                      ><i style="--bar: 72%" data-date="Dec 11" data-value="14400"></i
+                      ><i style="--bar: 66%" data-date="Dec 12" data-value="13200"></i
+                      ><i style="--bar: 59%" data-date="Dec 13" data-value="11800"></i
+                      ><i style="--bar: 75%" data-date="Dec 14" data-value="15000"></i
+                      ><i style="--bar: 70%" data-date="Dec 15" data-value="14000"></i
+                      ><i style="--bar: 61%" data-date="Dec 16" data-value="12200"></i
+                      ><i style="--bar: 72%" data-date="Dec 17" data-value="14400"></i
+                      ><i style="--bar: 83%" data-date="Dec 18" data-value="16600"></i
+                      ><i style="--bar: 76%" data-date="Dec 19" data-value="15200"></i
+                      ><i style="--bar: 68%" data-date="Dec 20" data-value="13600"></i
+                      ><i style="--bar: 82%" data-date="Dec 21" data-value="16400"></i
+                      ><i style="--bar: 74%" data-date="Dec 22" data-value="14800"></i
+                      ><i style="--bar: 90%" data-date="Dec 23" data-value="18000"></i
+                      ><i style="--bar: 77%" data-date="Dec 24" data-value="15400"></i
+                      ><i style="--bar: 84%" data-date="Dec 25" data-value="16800"></i
+                      ><i style="--bar: 69%" data-date="Dec 26" data-value="13800"></i
+                      ><i style="--bar: 79%" data-date="Dec 27" data-value="15800"></i
+                      ><i style="--bar: 87%" data-date="Dec 28" data-value="17400"></i
+                      ><i style="--bar: 80%" data-date="Dec 29" data-value="16000"></i
+                      ><i style="--bar: 96%" data-date="Dec 30" data-value="19200"></i>
+                    </div>
+                  </div>
+                  <div class="axis-x">
+                    <span>Dec 1</span><span>Dec 10</span><span>Dec 20</span><span>Dec 30</span>
+                  </div>
+                </div>
+                <div class="pointlet-layer raised">
+                  <div class="selection-wrap">
+                    <svg class="selection-frame" width="100%" height="100%">
+                      <rect
+                        x="1"
+                        y="1"
+                        width="calc(100% - 2px)"
+                        height="calc(100% - 2px)"
+                        rx="10"
+                      ></rect></svg
+                    ><span class="flat-cursor"
+                      ><svg viewBox="0 0 64 80" fill="currentColor">
+                        <path
+                          d="M6 4v59l16-15 13 26 12-6-13-25 22-1Z"
+                          stroke="#1F0E18"
+                          stroke-width="1.5"
+                          stroke-linejoin="round"
+                        ></path></svg
+                    ></span>
+                    <div class="review-toolbar">
+                      <span class="shot-control">Screenshot</span><span>Retry</span><span>Keep</span
+                      ><span class="deploy-control">Deploy</span><span aria-label="Discard">×</span>
+                    </div>
+                  </div>
+                  <div class="prompt-bar">
+                    <span class="request-text">Make this card as compact as the two next to it.</span
+                    ><span class="folder-icon"
+                      ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M3 7V5h7l2 3h9v12H3Z"></path>
+                        <path d="M3 8h9"></path></svg></span
+                    ><span class="model-chip"
+                      ><i aria-hidden="true"
+                        ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <path d="m7 5-4 5 4 5m6-10 4 5-4 5m-2-12-2 14"></path></svg></i
+                      >Codex</span
+                    ><kbd>↵</kbd>
+                  </div>
+                </div>
+                <div class="progress-ui">
+                  <div class="progress-circle">
+                    <svg viewBox="0 0 44 44">
+                      <circle cx="22" cy="22" r="18"></circle>
+                    </svg>
+                  </div>
+                  <div class="progress-panel">Updating the selected section…<span>Stop</span></div>
+                </div>
+                <div class="applied-note">
+                  <strong>Change applied to project</strong
+                  ><code>main&nbsp; 1 commit&nbsp; UsageCard.tsx</code>
+                </div>
+              </div>
+            </div>
+            <div class="object-layer" aria-hidden="true">
+              <div class="fallback-cursor">
+                <svg viewBox="0 0 64 80" fill="currentColor">
+                  <path
+                    d="M6 4v59l16-15 13 26 12-6-13-25 22-1Z"
+                    stroke="#1F0E18"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </div>
+              <div class="fallback-key">
+                <svg viewBox="0 0 110 116" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="10" width="104" height="104" rx="20" fill="#10070c"></rect>
+                  <rect x="3" y="2" width="104" height="104" rx="20" fill="#1F0E18"></rect>
+                  <rect x="12" y="11" width="86" height="86" rx="16" fill="#2a1723"></rect>
+                  <text
+                    x="55"
+                    y="73"
+                    text-anchor="middle"
+                    fill="#F52F86"
+                    font-size="48"
+                    font-family="system-ui"
+                  >
+                    S
+                  </text>
+                </svg>
+              </div>
+            </div>
+            <p class="try-caption">Hold S on your keyboard and drag over a card to try it yourself.</p>
+          </div>
+        </div>
+        <section id="how" class="how container" aria-labelledby="how-heading">
+          <h2 id="how-heading">One selection goes from a complaint to a commit in five steps.</h2>
+          <div class="story-steps">
+            <article class="story-step" data-step="1">
+              <div class="step-copy">
+                <span class="step-number">1</span>
+                <h3>Hold S and drag around what bothers you.</h3>
+                <p>
+                  It works in the window you are already looking at: a browser tab, a hosted site or a
+                  Mac app. Press Escape to cancel.
+                </p>
+              </div>
+
+              <div
+                class="mobile-stage"
+                role="img"
+                aria-label="Orbit demo, step 1: Hold S and drag around what bothers you."
+              >
+                <div class="stage" data-state="1" aria-hidden="true">
+                  <div class="browser-body">
+                    <div class="window-chrome">
+                      <span class="window-dots"><i></i><i></i><i></i></span
+                      ><span class="address">orbit.example/usage</span><span class="chrome-end">+</span>
+                    </div>
+                  </div>
+                  <div class="orbit-sidebar raised">
+                    <div class="orbit-word">orbit<span></span></div>
+                    <div>Overview</div>
+                    <div class="selected">Usage</div>
+                    <div>Keys</div>
+                    <div>Billing</div>
+                    <div>Settings</div>
+                    <span class="sidebar-bottom">Workspace settings</span>
+                  </div>
+                  <div class="orbit-heading raised">
+                    <strong>Usage</strong>
+                    <div class="period">
+                      <span>Day</span><span>Week</span><span class="selected">Month</span>
+                    </div>
+                  </div>
+                  <div class="stat-card target-card raised">
+                    <div class="stat-label">Monthly requests</div>
+                    <div class="stat-value">418,206</div>
+                    <span class="stat-change">↑ 8.9% vs November</span
+                    ><svg class="sparkline" viewBox="0 0 200 54">
+                      <path
+                        d="M0 45 12 40 24 44 36 29 48 35 60 20 72 29 84 23 96 29 108 16 120 24 132 14 144 20 156 9 168 15 180 8 200 2"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="stat-card latency-card raised">
+                    <div class="stat-label">Median latency</div>
+                    <div class="stat-value">182 <small>ms</small></div>
+                    <span class="stat-change">↓ 6 ms</span>
+                  </div>
+                  <div class="stat-card error-card raised">
+                    <div class="stat-label">Error rate</div>
+                    <div class="stat-value">0.42<small>%</small></div>
+                    <span class="stat-change neutral-change">↑ 0.05 pt</span>
+                  </div>
+                  <div class="chart-card raised">
+                    <strong>Requests by day</strong><span class="chart-total">December</span>
+                    <div class="chart-body">
+                      <div class="axis-y"><span>20k</span><span>10k</span><span>0</span></div>
+                      <div class="bars">
+                        <i style="--bar: 38%" data-date="Dec 1" data-value="7600"></i
+                        ><i style="--bar: 48%" data-date="Dec 2" data-value="9600"></i
+                        ><i style="--bar: 42%" data-date="Dec 3" data-value="8400"></i
+                        ><i style="--bar: 60%" data-date="Dec 4" data-value="12000"></i
+                        ><i style="--bar: 54%" data-date="Dec 5" data-value="10800"></i
+                        ><i style="--bar: 48%" data-date="Dec 6" data-value="9600"></i
+                        ><i style="--bar: 66%" data-date="Dec 7" data-value="13200"></i
+                        ><i style="--bar: 58%" data-date="Dec 8" data-value="11600"></i
+                        ><i style="--bar: 46%" data-date="Dec 9" data-value="9200"></i
+                        ><i style="--bar: 63%" data-date="Dec 10" data-value="12600"></i
+                        ><i style="--bar: 72%" data-date="Dec 11" data-value="14400"></i
+                        ><i style="--bar: 66%" data-date="Dec 12" data-value="13200"></i
+                        ><i style="--bar: 59%" data-date="Dec 13" data-value="11800"></i
+                        ><i style="--bar: 75%" data-date="Dec 14" data-value="15000"></i
+                        ><i style="--bar: 70%" data-date="Dec 15" data-value="14000"></i
+                        ><i style="--bar: 61%" data-date="Dec 16" data-value="12200"></i
+                        ><i style="--bar: 72%" data-date="Dec 17" data-value="14400"></i
+                        ><i style="--bar: 83%" data-date="Dec 18" data-value="16600"></i
+                        ><i style="--bar: 76%" data-date="Dec 19" data-value="15200"></i
+                        ><i style="--bar: 68%" data-date="Dec 20" data-value="13600"></i
+                        ><i style="--bar: 82%" data-date="Dec 21" data-value="16400"></i
+                        ><i style="--bar: 74%" data-date="Dec 22" data-value="14800"></i
+                        ><i style="--bar: 90%" data-date="Dec 23" data-value="18000"></i
+                        ><i style="--bar: 77%" data-date="Dec 24" data-value="15400"></i
+                        ><i style="--bar: 84%" data-date="Dec 25" data-value="16800"></i
+                        ><i style="--bar: 69%" data-date="Dec 26" data-value="13800"></i
+                        ><i style="--bar: 79%" data-date="Dec 27" data-value="15800"></i
+                        ><i style="--bar: 87%" data-date="Dec 28" data-value="17400"></i
+                        ><i style="--bar: 80%" data-date="Dec 29" data-value="16000"></i
+                        ><i style="--bar: 96%" data-date="Dec 30" data-value="19200"></i>
+                      </div>
+                    </div>
+                    <div class="axis-x">
+                      <span>Dec 1</span><span>Dec 10</span><span>Dec 20</span><span>Dec 30</span>
+                    </div>
+                  </div>
+                  <div class="pointlet-layer raised">
+                    <div class="selection-wrap">
+                      <svg class="selection-frame" width="100%" height="100%">
+                        <rect
+                          x="1"
+                          y="1"
+                          width="calc(100% - 2px)"
+                          height="calc(100% - 2px)"
+                          rx="10"
+                        ></rect></svg
+                      ><span class="flat-cursor"
+                        ><svg viewBox="0 0 64 80" fill="currentColor">
+                          <path
+                            d="M6 4v59l16-15 13 26 12-6-13-25 22-1Z"
+                            stroke="#1F0E18"
+                            stroke-width="1.5"
+                            stroke-linejoin="round"
+                          ></path></svg
+                      ></span>
+                      <div class="review-toolbar">
+                        <span class="shot-control">Screenshot</span><span>Retry</span><span>Keep</span
+                        ><span class="deploy-control">Deploy</span><span aria-label="Discard">×</span>
+                      </div>
+                    </div>
+                    <div class="prompt-bar">
+                      <span class="request-text">Make this card as compact as the two next to it.</span
+                      ><span class="folder-icon"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                          <path d="M3 7V5h7l2 3h9v12H3Z"></path>
+                          <path d="M3 8h9"></path></svg></span
+                      ><span class="model-chip"
+                        ><i aria-hidden="true"
+                          ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="m7 5-4 5 4 5m6-10 4 5-4 5m-2-12-2 14"></path></svg></i
+                        >Codex</span
+                      ><kbd>↵</kbd>
+                    </div>
+                  </div>
+                  <div class="progress-ui">
+                    <div class="progress-circle">
+                      <svg viewBox="0 0 44 44">
+                        <circle cx="22" cy="22" r="18"></circle>
+                      </svg>
+                    </div>
+                    <div class="progress-panel">Updating the selected section…<span>Stop</span></div>
+                  </div>
+                  <div class="applied-note">
+                    <strong>Change applied to project</strong
+                    ><code>main&nbsp; 1 commit&nbsp; UsageCard.tsx</code>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="story-step" data-step="2">
+              <div class="step-copy">
+                <span class="step-number">2</span>
+                <h3>Say the change in your own words.</h3>
+                <p>
+                  The folder turns pink when Pointlet recognises the project. Pick the model and effort
+                  from the editors you already have installed, then press Enter.
+                </p>
+              </div>
+
+              <div
+                class="mobile-stage"
+                role="img"
+                aria-label="Orbit demo, step 2: Say the change in your own words."
+              >
+                <div class="stage" data-state="2" aria-hidden="true">
+                  <div class="browser-body">
+                    <div class="window-chrome">
+                      <span class="window-dots"><i></i><i></i><i></i></span
+                      ><span class="address">orbit.example/usage</span><span class="chrome-end">+</span>
+                    </div>
+                  </div>
+                  <div class="orbit-sidebar raised">
+                    <div class="orbit-word">orbit<span></span></div>
+                    <div>Overview</div>
+                    <div class="selected">Usage</div>
+                    <div>Keys</div>
+                    <div>Billing</div>
+                    <div>Settings</div>
+                    <span class="sidebar-bottom">Workspace settings</span>
+                  </div>
+                  <div class="orbit-heading raised">
+                    <strong>Usage</strong>
+                    <div class="period">
+                      <span>Day</span><span>Week</span><span class="selected">Month</span>
+                    </div>
+                  </div>
+                  <div class="stat-card target-card raised">
+                    <div class="stat-label">Monthly requests</div>
+                    <div class="stat-value">418,206</div>
+                    <span class="stat-change">↑ 8.9% vs November</span
+                    ><svg class="sparkline" viewBox="0 0 200 54">
+                      <path
+                        d="M0 45 12 40 24 44 36 29 48 35 60 20 72 29 84 23 96 29 108 16 120 24 132 14 144 20 156 9 168 15 180 8 200 2"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="stat-card latency-card raised">
+                    <div class="stat-label">Median latency</div>
+                    <div class="stat-value">182 <small>ms</small></div>
+                    <span class="stat-change">↓ 6 ms</span>
+                  </div>
+                  <div class="stat-card error-card raised">
+                    <div class="stat-label">Error rate</div>
+                    <div class="stat-value">0.42<small>%</small></div>
+                    <span class="stat-change neutral-change">↑ 0.05 pt</span>
+                  </div>
+                  <div class="chart-card raised">
+                    <strong>Requests by day</strong><span class="chart-total">December</span>
+                    <div class="chart-body">
+                      <div class="axis-y"><span>20k</span><span>10k</span><span>0</span></div>
+                      <div class="bars">
+                        <i style="--bar: 38%" data-date="Dec 1" data-value="7600"></i
+                        ><i style="--bar: 48%" data-date="Dec 2" data-value="9600"></i
+                        ><i style="--bar: 42%" data-date="Dec 3" data-value="8400"></i
+                        ><i style="--bar: 60%" data-date="Dec 4" data-value="12000"></i
+                        ><i style="--bar: 54%" data-date="Dec 5" data-value="10800"></i
+                        ><i style="--bar: 48%" data-date="Dec 6" data-value="9600"></i
+                        ><i style="--bar: 66%" data-date="Dec 7" data-value="13200"></i
+                        ><i style="--bar: 58%" data-date="Dec 8" data-value="11600"></i
+                        ><i style="--bar: 46%" data-date="Dec 9" data-value="9200"></i
+                        ><i style="--bar: 63%" data-date="Dec 10" data-value="12600"></i
+                        ><i style="--bar: 72%" data-date="Dec 11" data-value="14400"></i
+                        ><i style="--bar: 66%" data-date="Dec 12" data-value="13200"></i
+                        ><i style="--bar: 59%" data-date="Dec 13" data-value="11800"></i
+                        ><i style="--bar: 75%" data-date="Dec 14" data-value="15000"></i
+                        ><i style="--bar: 70%" data-date="Dec 15" data-value="14000"></i
+                        ><i style="--bar: 61%" data-date="Dec 16" data-value="12200"></i
+                        ><i style="--bar: 72%" data-date="Dec 17" data-value="14400"></i
+                        ><i style="--bar: 83%" data-date="Dec 18" data-value="16600"></i
+                        ><i style="--bar: 76%" data-date="Dec 19" data-value="15200"></i
+                        ><i style="--bar: 68%" data-date="Dec 20" data-value="13600"></i
+                        ><i style="--bar: 82%" data-date="Dec 21" data-value="16400"></i
+                        ><i style="--bar: 74%" data-date="Dec 22" data-value="14800"></i
+                        ><i style="--bar: 90%" data-date="Dec 23" data-value="18000"></i
+                        ><i style="--bar: 77%" data-date="Dec 24" data-value="15400"></i
+                        ><i style="--bar: 84%" data-date="Dec 25" data-value="16800"></i
+                        ><i style="--bar: 69%" data-date="Dec 26" data-value="13800"></i
+                        ><i style="--bar: 79%" data-date="Dec 27" data-value="15800"></i
+                        ><i style="--bar: 87%" data-date="Dec 28" data-value="17400"></i
+                        ><i style="--bar: 80%" data-date="Dec 29" data-value="16000"></i
+                        ><i style="--bar: 96%" data-date="Dec 30" data-value="19200"></i>
+                      </div>
+                    </div>
+                    <div class="axis-x">
+                      <span>Dec 1</span><span>Dec 10</span><span>Dec 20</span><span>Dec 30</span>
+                    </div>
+                  </div>
+                  <div class="pointlet-layer raised">
+                    <div class="selection-wrap">
+                      <svg class="selection-frame" width="100%" height="100%">
+                        <rect
+                          x="1"
+                          y="1"
+                          width="calc(100% - 2px)"
+                          height="calc(100% - 2px)"
+                          rx="10"
+                        ></rect></svg
+                      ><span class="flat-cursor"
+                        ><svg viewBox="0 0 64 80" fill="currentColor">
+                          <path
+                            d="M6 4v59l16-15 13 26 12-6-13-25 22-1Z"
+                            stroke="#1F0E18"
+                            stroke-width="1.5"
+                            stroke-linejoin="round"
+                          ></path></svg
+                      ></span>
+                      <div class="review-toolbar">
+                        <span class="shot-control">Screenshot</span><span>Retry</span><span>Keep</span
+                        ><span class="deploy-control">Deploy</span><span aria-label="Discard">×</span>
+                      </div>
+                    </div>
+                    <div class="prompt-bar">
+                      <span class="request-text">Make this card as compact as the two next to it.</span
+                      ><span class="folder-icon"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                          <path d="M3 7V5h7l2 3h9v12H3Z"></path>
+                          <path d="M3 8h9"></path></svg></span
+                      ><span class="model-chip"
+                        ><i aria-hidden="true"
+                          ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="m7 5-4 5 4 5m6-10 4 5-4 5m-2-12-2 14"></path></svg></i
+                        >Codex</span
+                      ><kbd>↵</kbd>
+                    </div>
+                  </div>
+                  <div class="progress-ui">
+                    <div class="progress-circle">
+                      <svg viewBox="0 0 44 44">
+                        <circle cx="22" cy="22" r="18"></circle>
+                      </svg>
+                    </div>
+                    <div class="progress-panel">Updating the selected section…<span>Stop</span></div>
+                  </div>
+                  <div class="applied-note">
+                    <strong>Change applied to project</strong
+                    ><code>main&nbsp; 1 commit&nbsp; UsageCard.tsx</code>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="story-step" data-step="3">
+              <div class="step-copy">
+                <span class="step-number">3</span>
+                <h3>Your agent edits a separate copy of the code.</h3>
+                <p>
+                  Pointlet starts the editor in an isolated Git worktree and sends the instruction, the
+                  selection and the page address. Your own folder is not touched. You can start the next
+                  selection straight away.
+                </p>
+              </div>
+
+              <div
+                class="mobile-stage"
+                role="img"
+                aria-label="Orbit demo, step 3: Your agent edits a separate copy of the code."
+              >
+                <div class="stage" data-state="3" aria-hidden="true">
+                  <div class="browser-body">
+                    <div class="window-chrome">
+                      <span class="window-dots"><i></i><i></i><i></i></span
+                      ><span class="address">orbit.example/usage</span><span class="chrome-end">+</span>
+                    </div>
+                  </div>
+                  <div class="orbit-sidebar raised">
+                    <div class="orbit-word">orbit<span></span></div>
+                    <div>Overview</div>
+                    <div class="selected">Usage</div>
+                    <div>Keys</div>
+                    <div>Billing</div>
+                    <div>Settings</div>
+                    <span class="sidebar-bottom">Workspace settings</span>
+                  </div>
+                  <div class="orbit-heading raised">
+                    <strong>Usage</strong>
+                    <div class="period">
+                      <span>Day</span><span>Week</span><span class="selected">Month</span>
+                    </div>
+                  </div>
+                  <div class="stat-card target-card raised">
+                    <div class="stat-label">Monthly requests</div>
+                    <div class="stat-value">418,206</div>
+                    <span class="stat-change">↑ 8.9% vs November</span
+                    ><svg class="sparkline" viewBox="0 0 200 54">
+                      <path
+                        d="M0 45 12 40 24 44 36 29 48 35 60 20 72 29 84 23 96 29 108 16 120 24 132 14 144 20 156 9 168 15 180 8 200 2"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="stat-card latency-card raised">
+                    <div class="stat-label">Median latency</div>
+                    <div class="stat-value">182 <small>ms</small></div>
+                    <span class="stat-change">↓ 6 ms</span>
+                  </div>
+                  <div class="stat-card error-card raised">
+                    <div class="stat-label">Error rate</div>
+                    <div class="stat-value">0.42<small>%</small></div>
+                    <span class="stat-change neutral-change">↑ 0.05 pt</span>
+                  </div>
+                  <div class="chart-card raised">
+                    <strong>Requests by day</strong><span class="chart-total">December</span>
+                    <div class="chart-body">
+                      <div class="axis-y"><span>20k</span><span>10k</span><span>0</span></div>
+                      <div class="bars">
+                        <i style="--bar: 38%" data-date="Dec 1" data-value="7600"></i
+                        ><i style="--bar: 48%" data-date="Dec 2" data-value="9600"></i
+                        ><i style="--bar: 42%" data-date="Dec 3" data-value="8400"></i
+                        ><i style="--bar: 60%" data-date="Dec 4" data-value="12000"></i
+                        ><i style="--bar: 54%" data-date="Dec 5" data-value="10800"></i
+                        ><i style="--bar: 48%" data-date="Dec 6" data-value="9600"></i
+                        ><i style="--bar: 66%" data-date="Dec 7" data-value="13200"></i
+                        ><i style="--bar: 58%" data-date="Dec 8" data-value="11600"></i
+                        ><i style="--bar: 46%" data-date="Dec 9" data-value="9200"></i
+                        ><i style="--bar: 63%" data-date="Dec 10" data-value="12600"></i
+                        ><i style="--bar: 72%" data-date="Dec 11" data-value="14400"></i
+                        ><i style="--bar: 66%" data-date="Dec 12" data-value="13200"></i
+                        ><i style="--bar: 59%" data-date="Dec 13" data-value="11800"></i
+                        ><i style="--bar: 75%" data-date="Dec 14" data-value="15000"></i
+                        ><i style="--bar: 70%" data-date="Dec 15" data-value="14000"></i
+                        ><i style="--bar: 61%" data-date="Dec 16" data-value="12200"></i
+                        ><i style="--bar: 72%" data-date="Dec 17" data-value="14400"></i
+                        ><i style="--bar: 83%" data-date="Dec 18" data-value="16600"></i
+                        ><i style="--bar: 76%" data-date="Dec 19" data-value="15200"></i
+                        ><i style="--bar: 68%" data-date="Dec 20" data-value="13600"></i
+                        ><i style="--bar: 82%" data-date="Dec 21" data-value="16400"></i
+                        ><i style="--bar: 74%" data-date="Dec 22" data-value="14800"></i
+                        ><i style="--bar: 90%" data-date="Dec 23" data-value="18000"></i
+                        ><i style="--bar: 77%" data-date="Dec 24" data-value="15400"></i
+                        ><i style="--bar: 84%" data-date="Dec 25" data-value="16800"></i
+                        ><i style="--bar: 69%" data-date="Dec 26" data-value="13800"></i
+                        ><i style="--bar: 79%" data-date="Dec 27" data-value="15800"></i
+                        ><i style="--bar: 87%" data-date="Dec 28" data-value="17400"></i
+                        ><i style="--bar: 80%" data-date="Dec 29" data-value="16000"></i
+                        ><i style="--bar: 96%" data-date="Dec 30" data-value="19200"></i>
+                      </div>
+                    </div>
+                    <div class="axis-x">
+                      <span>Dec 1</span><span>Dec 10</span><span>Dec 20</span><span>Dec 30</span>
+                    </div>
+                  </div>
+                  <div class="pointlet-layer raised">
+                    <div class="selection-wrap">
+                      <svg class="selection-frame" width="100%" height="100%">
+                        <rect
+                          x="1"
+                          y="1"
+                          width="calc(100% - 2px)"
+                          height="calc(100% - 2px)"
+                          rx="10"
+                        ></rect></svg
+                      ><span class="flat-cursor"
+                        ><svg viewBox="0 0 64 80" fill="currentColor">
+                          <path
+                            d="M6 4v59l16-15 13 26 12-6-13-25 22-1Z"
+                            stroke="#1F0E18"
+                            stroke-width="1.5"
+                            stroke-linejoin="round"
+                          ></path></svg
+                      ></span>
+                      <div class="review-toolbar">
+                        <span class="shot-control">Screenshot</span><span>Retry</span><span>Keep</span
+                        ><span class="deploy-control">Deploy</span><span aria-label="Discard">×</span>
+                      </div>
+                    </div>
+                    <div class="prompt-bar">
+                      <span class="request-text">Make this card as compact as the two next to it.</span
+                      ><span class="folder-icon"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                          <path d="M3 7V5h7l2 3h9v12H3Z"></path>
+                          <path d="M3 8h9"></path></svg></span
+                      ><span class="model-chip"
+                        ><i aria-hidden="true"
+                          ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="m7 5-4 5 4 5m6-10 4 5-4 5m-2-12-2 14"></path></svg></i
+                        >Codex</span
+                      ><kbd>↵</kbd>
+                    </div>
+                  </div>
+                  <div class="progress-ui">
+                    <div class="progress-circle">
+                      <svg viewBox="0 0 44 44">
+                        <circle cx="22" cy="22" r="18"></circle>
+                      </svg>
+                    </div>
+                    <div class="progress-panel">Updating the selected section…<span>Stop</span></div>
+                  </div>
+                  <div class="applied-note">
+                    <strong>Change applied to project</strong
+                    ><code>main&nbsp; 1 commit&nbsp; UsageCard.tsx</code>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="story-step" data-step="4">
+              <div class="step-copy">
+                <span class="step-number">4</span>
+                <h3>The result appears where you pointed.</h3>
+                <p>
+                  The preview is drawn in the original rectangle with a pink outline. When a change moves
+                  other things, they move too.
+                </p>
+              </div>
+
+              <div
+                class="mobile-stage"
+                role="img"
+                aria-label="Orbit demo, step 4: The result appears where you pointed."
+              >
+                <div class="stage" data-state="4" aria-hidden="true">
+                  <div class="browser-body">
+                    <div class="window-chrome">
+                      <span class="window-dots"><i></i><i></i><i></i></span
+                      ><span class="address">orbit.example/usage</span><span class="chrome-end">+</span>
+                    </div>
+                  </div>
+                  <div class="orbit-sidebar raised">
+                    <div class="orbit-word">orbit<span></span></div>
+                    <div>Overview</div>
+                    <div class="selected">Usage</div>
+                    <div>Keys</div>
+                    <div>Billing</div>
+                    <div>Settings</div>
+                    <span class="sidebar-bottom">Workspace settings</span>
+                  </div>
+                  <div class="orbit-heading raised">
+                    <strong>Usage</strong>
+                    <div class="period">
+                      <span>Day</span><span>Week</span><span class="selected">Month</span>
+                    </div>
+                  </div>
+                  <div class="stat-card target-card raised">
+                    <div class="stat-label">Monthly requests</div>
+                    <div class="stat-value">418,206</div>
+                    <span class="stat-change">↑ 8.9% vs November</span
+                    ><svg class="sparkline" viewBox="0 0 200 54">
+                      <path
+                        d="M0 45 12 40 24 44 36 29 48 35 60 20 72 29 84 23 96 29 108 16 120 24 132 14 144 20 156 9 168 15 180 8 200 2"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="stat-card latency-card raised">
+                    <div class="stat-label">Median latency</div>
+                    <div class="stat-value">182 <small>ms</small></div>
+                    <span class="stat-change">↓ 6 ms</span>
+                  </div>
+                  <div class="stat-card error-card raised">
+                    <div class="stat-label">Error rate</div>
+                    <div class="stat-value">0.42<small>%</small></div>
+                    <span class="stat-change neutral-change">↑ 0.05 pt</span>
+                  </div>
+                  <div class="chart-card raised">
+                    <strong>Requests by day</strong><span class="chart-total">December</span>
+                    <div class="chart-body">
+                      <div class="axis-y"><span>20k</span><span>10k</span><span>0</span></div>
+                      <div class="bars">
+                        <i style="--bar: 38%" data-date="Dec 1" data-value="7600"></i
+                        ><i style="--bar: 48%" data-date="Dec 2" data-value="9600"></i
+                        ><i style="--bar: 42%" data-date="Dec 3" data-value="8400"></i
+                        ><i style="--bar: 60%" data-date="Dec 4" data-value="12000"></i
+                        ><i style="--bar: 54%" data-date="Dec 5" data-value="10800"></i
+                        ><i style="--bar: 48%" data-date="Dec 6" data-value="9600"></i
+                        ><i style="--bar: 66%" data-date="Dec 7" data-value="13200"></i
+                        ><i style="--bar: 58%" data-date="Dec 8" data-value="11600"></i
+                        ><i style="--bar: 46%" data-date="Dec 9" data-value="9200"></i
+                        ><i style="--bar: 63%" data-date="Dec 10" data-value="12600"></i
+                        ><i style="--bar: 72%" data-date="Dec 11" data-value="14400"></i
+                        ><i style="--bar: 66%" data-date="Dec 12" data-value="13200"></i
+                        ><i style="--bar: 59%" data-date="Dec 13" data-value="11800"></i
+                        ><i style="--bar: 75%" data-date="Dec 14" data-value="15000"></i
+                        ><i style="--bar: 70%" data-date="Dec 15" data-value="14000"></i
+                        ><i style="--bar: 61%" data-date="Dec 16" data-value="12200"></i
+                        ><i style="--bar: 72%" data-date="Dec 17" data-value="14400"></i
+                        ><i style="--bar: 83%" data-date="Dec 18" data-value="16600"></i
+                        ><i style="--bar: 76%" data-date="Dec 19" data-value="15200"></i
+                        ><i style="--bar: 68%" data-date="Dec 20" data-value="13600"></i
+                        ><i style="--bar: 82%" data-date="Dec 21" data-value="16400"></i
+                        ><i style="--bar: 74%" data-date="Dec 22" data-value="14800"></i
+                        ><i style="--bar: 90%" data-date="Dec 23" data-value="18000"></i
+                        ><i style="--bar: 77%" data-date="Dec 24" data-value="15400"></i
+                        ><i style="--bar: 84%" data-date="Dec 25" data-value="16800"></i
+                        ><i style="--bar: 69%" data-date="Dec 26" data-value="13800"></i
+                        ><i style="--bar: 79%" data-date="Dec 27" data-value="15800"></i
+                        ><i style="--bar: 87%" data-date="Dec 28" data-value="17400"></i
+                        ><i style="--bar: 80%" data-date="Dec 29" data-value="16000"></i
+                        ><i style="--bar: 96%" data-date="Dec 30" data-value="19200"></i>
+                      </div>
+                    </div>
+                    <div class="axis-x">
+                      <span>Dec 1</span><span>Dec 10</span><span>Dec 20</span><span>Dec 30</span>
+                    </div>
+                  </div>
+                  <div class="pointlet-layer raised">
+                    <div class="selection-wrap">
+                      <svg class="selection-frame" width="100%" height="100%">
+                        <rect
+                          x="1"
+                          y="1"
+                          width="calc(100% - 2px)"
+                          height="calc(100% - 2px)"
+                          rx="10"
+                        ></rect></svg
+                      ><span class="flat-cursor"
+                        ><svg viewBox="0 0 64 80" fill="currentColor">
+                          <path
+                            d="M6 4v59l16-15 13 26 12-6-13-25 22-1Z"
+                            stroke="#1F0E18"
+                            stroke-width="1.5"
+                            stroke-linejoin="round"
+                          ></path></svg
+                      ></span>
+                      <div class="review-toolbar">
+                        <span class="shot-control">Screenshot</span><span>Retry</span><span>Keep</span
+                        ><span class="deploy-control">Deploy</span><span aria-label="Discard">×</span>
+                      </div>
+                    </div>
+                    <div class="prompt-bar">
+                      <span class="request-text">Make this card as compact as the two next to it.</span
+                      ><span class="folder-icon"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                          <path d="M3 7V5h7l2 3h9v12H3Z"></path>
+                          <path d="M3 8h9"></path></svg></span
+                      ><span class="model-chip"
+                        ><i aria-hidden="true"
+                          ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="m7 5-4 5 4 5m6-10 4 5-4 5m-2-12-2 14"></path></svg></i
+                        >Codex</span
+                      ><kbd>↵</kbd>
+                    </div>
+                  </div>
+                  <div class="progress-ui">
+                    <div class="progress-circle">
+                      <svg viewBox="0 0 44 44">
+                        <circle cx="22" cy="22" r="18"></circle>
+                      </svg>
+                    </div>
+                    <div class="progress-panel">Updating the selected section…<span>Stop</span></div>
+                  </div>
+                  <div class="applied-note">
+                    <strong>Change applied to project</strong
+                    ><code>main&nbsp; 1 commit&nbsp; UsageCard.tsx</code>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="story-step" data-step="5">
+              <div class="step-copy">
+                <span class="step-number">5</span>
+                <h3>Keep it, try again or deploy that one edit.</h3>
+                <p>
+                  Deploy applies only the edit you chose: a commit on the production branch for a GitHub
+                  project, or the files in your local folder for a project without a GitHub remote. If
+                  Pointlet cannot identify a production branch, it uses the default branch. Keep leaves
+                  your project and GitHub untouched.
+                </p>
+              </div>
+
+              <div
+                class="mobile-stage"
+                role="img"
+                aria-label="Orbit demo, step 5: Keep it, try again or deploy that one edit."
+              >
+                <div class="stage" data-state="5" aria-hidden="true">
+                  <div class="browser-body">
+                    <div class="window-chrome">
+                      <span class="window-dots"><i></i><i></i><i></i></span
+                      ><span class="address">orbit.example/usage</span><span class="chrome-end">+</span>
+                    </div>
+                  </div>
+                  <div class="orbit-sidebar raised">
+                    <div class="orbit-word">orbit<span></span></div>
+                    <div>Overview</div>
+                    <div class="selected">Usage</div>
+                    <div>Keys</div>
+                    <div>Billing</div>
+                    <div>Settings</div>
+                    <span class="sidebar-bottom">Workspace settings</span>
+                  </div>
+                  <div class="orbit-heading raised">
+                    <strong>Usage</strong>
+                    <div class="period">
+                      <span>Day</span><span>Week</span><span class="selected">Month</span>
+                    </div>
+                  </div>
+                  <div class="stat-card target-card raised">
+                    <div class="stat-label">Monthly requests</div>
+                    <div class="stat-value">418,206</div>
+                    <span class="stat-change">↑ 8.9% vs November</span
+                    ><svg class="sparkline" viewBox="0 0 200 54">
+                      <path
+                        d="M0 45 12 40 24 44 36 29 48 35 60 20 72 29 84 23 96 29 108 16 120 24 132 14 144 20 156 9 168 15 180 8 200 2"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="stat-card latency-card raised">
+                    <div class="stat-label">Median latency</div>
+                    <div class="stat-value">182 <small>ms</small></div>
+                    <span class="stat-change">↓ 6 ms</span>
+                  </div>
+                  <div class="stat-card error-card raised">
+                    <div class="stat-label">Error rate</div>
+                    <div class="stat-value">0.42<small>%</small></div>
+                    <span class="stat-change neutral-change">↑ 0.05 pt</span>
+                  </div>
+                  <div class="chart-card raised">
+                    <strong>Requests by day</strong><span class="chart-total">December</span>
+                    <div class="chart-body">
+                      <div class="axis-y"><span>20k</span><span>10k</span><span>0</span></div>
+                      <div class="bars">
+                        <i style="--bar: 38%" data-date="Dec 1" data-value="7600"></i
+                        ><i style="--bar: 48%" data-date="Dec 2" data-value="9600"></i
+                        ><i style="--bar: 42%" data-date="Dec 3" data-value="8400"></i
+                        ><i style="--bar: 60%" data-date="Dec 4" data-value="12000"></i
+                        ><i style="--bar: 54%" data-date="Dec 5" data-value="10800"></i
+                        ><i style="--bar: 48%" data-date="Dec 6" data-value="9600"></i
+                        ><i style="--bar: 66%" data-date="Dec 7" data-value="13200"></i
+                        ><i style="--bar: 58%" data-date="Dec 8" data-value="11600"></i
+                        ><i style="--bar: 46%" data-date="Dec 9" data-value="9200"></i
+                        ><i style="--bar: 63%" data-date="Dec 10" data-value="12600"></i
+                        ><i style="--bar: 72%" data-date="Dec 11" data-value="14400"></i
+                        ><i style="--bar: 66%" data-date="Dec 12" data-value="13200"></i
+                        ><i style="--bar: 59%" data-date="Dec 13" data-value="11800"></i
+                        ><i style="--bar: 75%" data-date="Dec 14" data-value="15000"></i
+                        ><i style="--bar: 70%" data-date="Dec 15" data-value="14000"></i
+                        ><i style="--bar: 61%" data-date="Dec 16" data-value="12200"></i
+                        ><i style="--bar: 72%" data-date="Dec 17" data-value="14400"></i
+                        ><i style="--bar: 83%" data-date="Dec 18" data-value="16600"></i
+                        ><i style="--bar: 76%" data-date="Dec 19" data-value="15200"></i
+                        ><i style="--bar: 68%" data-date="Dec 20" data-value="13600"></i
+                        ><i style="--bar: 82%" data-date="Dec 21" data-value="16400"></i
+                        ><i style="--bar: 74%" data-date="Dec 22" data-value="14800"></i
+                        ><i style="--bar: 90%" data-date="Dec 23" data-value="18000"></i
+                        ><i style="--bar: 77%" data-date="Dec 24" data-value="15400"></i
+                        ><i style="--bar: 84%" data-date="Dec 25" data-value="16800"></i
+                        ><i style="--bar: 69%" data-date="Dec 26" data-value="13800"></i
+                        ><i style="--bar: 79%" data-date="Dec 27" data-value="15800"></i
+                        ><i style="--bar: 87%" data-date="Dec 28" data-value="17400"></i
+                        ><i style="--bar: 80%" data-date="Dec 29" data-value="16000"></i
+                        ><i style="--bar: 96%" data-date="Dec 30" data-value="19200"></i>
+                      </div>
+                    </div>
+                    <div class="axis-x">
+                      <span>Dec 1</span><span>Dec 10</span><span>Dec 20</span><span>Dec 30</span>
+                    </div>
+                  </div>
+                  <div class="pointlet-layer raised">
+                    <div class="selection-wrap">
+                      <svg class="selection-frame" width="100%" height="100%">
+                        <rect
+                          x="1"
+                          y="1"
+                          width="calc(100% - 2px)"
+                          height="calc(100% - 2px)"
+                          rx="10"
+                        ></rect></svg
+                      ><span class="flat-cursor"
+                        ><svg viewBox="0 0 64 80" fill="currentColor">
+                          <path
+                            d="M6 4v59l16-15 13 26 12-6-13-25 22-1Z"
+                            stroke="#1F0E18"
+                            stroke-width="1.5"
+                            stroke-linejoin="round"
+                          ></path></svg
+                      ></span>
+                      <div class="review-toolbar">
+                        <span class="shot-control">Screenshot</span><span>Retry</span><span>Keep</span
+                        ><span class="deploy-control">Deploy</span><span aria-label="Discard">×</span>
+                      </div>
+                    </div>
+                    <div class="prompt-bar">
+                      <span class="request-text">Make this card as compact as the two next to it.</span
+                      ><span class="folder-icon"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                          <path d="M3 7V5h7l2 3h9v12H3Z"></path>
+                          <path d="M3 8h9"></path></svg></span
+                      ><span class="model-chip"
+                        ><i aria-hidden="true"
+                          ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="m7 5-4 5 4 5m6-10 4 5-4 5m-2-12-2 14"></path></svg></i
+                        >Codex</span
+                      ><kbd>↵</kbd>
+                    </div>
+                  </div>
+                  <div class="progress-ui">
+                    <div class="progress-circle">
+                      <svg viewBox="0 0 44 44">
+                        <circle cx="22" cy="22" r="18"></circle>
+                      </svg>
+                    </div>
+                    <div class="progress-panel">Updating the selected section…<span>Stop</span></div>
+                  </div>
+                  <div class="applied-note">
+                    <strong>Change applied to project</strong
+                    ><code>main&nbsp; 1 commit&nbsp; UsageCard.tsx</code>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <div class="story-rail" aria-hidden="true"><span></span></div>
+          </div>
+        </section>
+      </div>
+      <section id="product-managers" class="audience pm-section">
+        <div class="container audience-grid">
+          <div class="section-copy">
+            <h2>Product managers fix the wording on the live site without filing a ticket.</h2>
+            <p>
+              You notice the button still says the old thing. Point at it on the hosted site, type the
+              new wording, and review it in place. Pointlet finds the matching repository for the page on
+              its own, from saved links, folders on your Mac and the GitHub repositories you can write
+              to.
+            </p>
+            <div class="facts">
+              <dl class="pm-facts">
+                <div>
+                  <dt>Sign-off</dt>
+                  <dd>
+                    Screenshot saves the whole display with the change and its dashed border, ready to
+                    send before anything ships.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Shipping</dt>
+                  <dd>The change stays in a local preview until you press Deploy.</dd>
+                </div>
+                <div>
+                  <dt>Several at once</dt>
+                  <dd>
+                    Start another selection while the first is still running and review them together
+                    under Changes.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <div class="pm-visual">
+            <div
+              class="pricing-demo demo-window"
+              role="img"
+              aria-label="Pointlet changes an Orbit plan button from Sign up to Start free trial, then saves a screenshot."
+            >
+              <div class="window-chrome">
+                <span class="window-dots"><i></i><i></i><i></i></span
+                ><span class="address">orbit.example/pricing</span><span class="chrome-end">+</span>
+              </div>
+              <div class="pricing-content">
+                <div class="orbit-word">orbit<span></span></div>
+                <strong class="demo-title">A little space to grow.</strong>
+                <div class="plan-row">
+                  <div><strong>Personal</strong><span>For your next idea</span></div>
+                  <span class="orbit-button">Sign up</span>
+                </div>
+                <div class="plan-row selected-plan">
+                  <div><strong>Team</strong><span>A shared workspace</span></div>
+                  <div class="plan-selection">
+                    <span class="orbit-button pm-label">Start free trial</span
+                    ><svg class="selection-frame" width="100%" height="100%">
+                      <rect
+                        x="1"
+                        y="1"
+                        width="calc(100% - 2px)"
+                        height="calc(100% - 2px)"
+                        rx="10"
+                      ></rect>
+                    </svg>
+                    <div class="review-toolbar">
+                      <span class="shot-control">Screenshot</span><span>Retry</span><span>Keep</span
+                      ><span class="deploy-control">Deploy</span><span aria-label="Discard">×</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="plan-row">
+                  <div><strong>Business</strong><span>Room for everyone</span></div>
+                  <span class="orbit-button">Sign up</span>
+                </div>
+              </div>
+              <div class="prompt-bar">
+                <span class="request-text">Say "Start free trial" instead of "Sign up".</span
+                ><span class="folder-icon"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M3 7V5h7l2 3h9v12H3Z"></path>
+                    <path d="M3 8h9"></path></svg></span
+                ><span class="model-chip"
+                  ><i aria-hidden="true"
+                    ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="m7 5-4 5 4 5m6-10 4 5-4 5m-2-12-2 14"></path></svg></i
+                  >Codex</span
+                ><kbd>↵</kbd>
+              </div>
+              <div class="screenshot-thumb">
+                <div class="thumbnail-preview">
+                  <span>orbit</span>
+                  <div class="mini-row"><span>Personal</span><span>Sign up</span></div>
+                  <div class="mini-row">
+                    <span>Team</span><span class="mini-selection">Start free trial</span>
+                  </div>
+                  <div class="mini-row"><span>Business</span><span>Sign up</span></div>
+                </div>
+                <code>Pointlet 2026-12-22 at 14.32.png</code>
+              </div>
+              <div class="progress-ui">
+                <div class="progress-circle">
+                  <svg viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="18"></circle>
+                  </svg>
+                </div>
+                <div class="progress-panel">Updating the selected section…<span>Stop</span></div>
+              </div>
+            </div>
+            <button class="text-link replay" type="button">Replay</button>
+          </div>
+        </div>
+      </section>
+      <section id="designers" class="audience designers-section">
+        <div class="container audience-grid">
+          <div class="section-copy">
+            <h2>Designers adjust spacing and type on the built product, with its real content.</h2>
+            <p>
+              The mock-up was right and the build drifted. Drag a box around the section, describe the
+              fix the way you would to a colleague, and compare versions on the page itself. The
+              selection is the subject, and the agent may adjust neighbours, spacing and responsive
+              layout so the whole section still fits.
+            </p>
+
+            <p class="unlinked-note">
+              Without a linked project you still get a visual mock-up in the same rectangle, and Deploy
+              stays grey.
+            </p>
+          </div>
+          <div class="design-demo">
+            <div class="version-control" role="tablist" aria-label="Compare design versions">
+              <span class="tab-pill"></span
+              ><button
+                type="button"
+                role="tab"
+                id="version-tab-0"
+                aria-controls="version-0"
+                aria-selected="false"
+                tabindex="-1"
+                data-version="0"
+              >
+                Original</button
+              ><button
+                type="button"
+                role="tab"
+                id="version-tab-1"
+                aria-controls="version-1"
+                aria-selected="false"
+                tabindex="-1"
+                data-version="1"
+              >
+                Version 1</button
+              ><button
+                type="button"
+                role="tab"
+                id="version-tab-2"
+                aria-controls="version-2"
+                aria-selected="true"
+                tabindex="0"
+                data-version="2"
+              >
+                Version 2
+              </button>
+            </div>
+            <p class="version-caption">
+              Previous version returns to Version 1, keeping its spacing and left-aligned names.
+            </p>
+            <div class="sheet-stack" data-version="2">
+              <div
+                class="design-sheet sheet-0"
+                id="version-0"
+                role="tabpanel"
+                aria-labelledby="version-tab-0"
+                aria-hidden="true"
+              >
+                <span class="sheet-label">Original</span>
+                <div class="team-heading"><strong>Team activity</strong><span>This week</span></div>
+                <div class="team-rows">
+                  <div class="team-row">
+                    <span class="person-initial">AL</span
+                    ><span class="person-name">Alex Lee<small>Design</small></span
+                    ><span class="activity-count">8<small>updates</small></span>
+                  </div>
+                  <div class="team-row">
+                    <span class="person-initial">MR</span
+                    ><span class="person-name">Morgan Rivera-Santos<small>Engineering</small></span
+                    ><span class="activity-count">24<small>updates</small></span>
+                  </div>
+                  <div class="team-row">
+                    <span class="person-initial">JT</span
+                    ><span class="person-name">Jamie Taylor<small>Product</small></span
+                    ><span class="activity-count">12<small>updates</small></span>
+                  </div>
+                </div>
+                <div class="design-selection">
+                  <svg class="selection-frame" width="100%" height="100%">
+                    <rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="10"></rect>
+                  </svg>
+                  <div class="review-toolbar design-review">
+                    <span>Screenshot</span><span class="retry-control">Retry</span
+                    ><span>Previous version</span
+                    ><span class="deploy-control" aria-disabled="true">Deploy</span>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="design-sheet sheet-1"
+                id="version-1"
+                role="tabpanel"
+                aria-labelledby="version-tab-1"
+                aria-hidden="true"
+              >
+                <span class="sheet-label">Version 1</span>
+                <div class="team-heading"><strong>Team activity</strong><span>This week</span></div>
+                <div class="team-rows">
+                  <div class="team-row">
+                    <span class="person-initial">AL</span
+                    ><span class="person-name">Alex Lee<small>Design</small></span
+                    ><span class="activity-count">8<small>updates</small></span>
+                  </div>
+                  <div class="team-row">
+                    <span class="person-initial">MR</span
+                    ><span class="person-name">Morgan Rivera-Santos<small>Engineering</small></span
+                    ><span class="activity-count">24<small>updates</small></span>
+                  </div>
+                  <div class="team-row">
+                    <span class="person-initial">JT</span
+                    ><span class="person-name">Jamie Taylor<small>Product</small></span
+                    ><span class="activity-count">12<small>updates</small></span>
+                  </div>
+                </div>
+                <div class="design-selection">
+                  <svg class="selection-frame" width="100%" height="100%">
+                    <rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="10"></rect>
+                  </svg>
+                  <div class="review-toolbar design-review">
+                    <span>Screenshot</span><span class="retry-control">Retry</span
+                    ><span>Previous version</span
+                    ><span class="deploy-control" aria-disabled="true">Deploy</span>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="design-sheet sheet-2"
+                id="version-2"
+                role="tabpanel"
+                aria-labelledby="version-tab-2"
+                aria-hidden="false"
+              >
+                <span class="sheet-label">Version 2</span>
+                <div class="team-heading"><strong>Team activity</strong><span>This week</span></div>
+                <div class="team-rows">
+                  <div class="team-row">
+                    <span class="person-initial">AL</span
+                    ><span class="person-name">Alex Lee<small>Design</small></span
+                    ><span class="activity-count">8<small>updates</small></span>
+                  </div>
+                  <div class="team-row">
+                    <span class="person-initial">MR</span
+                    ><span class="person-name">Morgan Rivera-Santos<small>Engineering</small></span
+                    ><span class="activity-count">24<small>updates</small></span>
+                  </div>
+                  <div class="team-row">
+                    <span class="person-initial">JT</span
+                    ><span class="person-name">Jamie Taylor<small>Product</small></span
+                    ><span class="activity-count">12<small>updates</small></span>
+                  </div>
+                </div>
+                <div class="design-selection">
+                  <svg class="selection-frame" width="100%" height="100%">
+                    <rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="10"></rect>
+                  </svg>
+                  <div class="review-toolbar design-review">
+                    <span>Screenshot</span><span class="retry-control">Retry</span
+                    ><span>Previous version</span
+                    ><span class="deploy-control" aria-disabled="true">Deploy</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="prompt-bar">
+              <span class="request-text">Give these rows room and line the counts up on the right.</span
+              ><span class="folder-icon"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M3 7V5h7l2 3h9v12H3Z"></path></svg></span
+              ><span class="model-chip"
+                ><i aria-hidden="true"
+                  ><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="m7 5-4 5 4 5m6-10 4 5-4 5m-2-12-2 14"></path></svg></i
+                >Codex</span
+              ><kbd>↵</kbd>
+            </div>
+            <button class="text-link design-replay" type="button">Replay</button>
+          </div>
+        </div>
+      </section>
+      <section id="developers" class="developers-section">
+        <div class="container">
+          <div class="developer-intro">
+            <h2>Developers skip explaining where the code is.</h2>
+            <p>
+              When someone asks you to nudge a card, most of the work is finding it. Pointlet sends your
+              agent the instruction, the cropped selection, the page address without its query, the
+              revision and the source locations it could resolve. The agent works in an isolated worktree
+              with the Codex or Claude Code account you already use.
+            </p>
+          </div>
+          <div class="inspector">
+            <div
+              class="inspector-crop"
+              role="img"
+              aria-label="The selected Monthly requests card and the instruction to make it compact."
+            >
+              <div class="crop-card">
+                <span>Monthly requests</span><strong>418,206</strong><span>↑ 8.9% vs November</span
+                ><svg viewBox="0 0 300 80">
+                  <path
+                    d="M0 70 20 52 40 63 60 40 80 48 100 22 120 38 140 33 160 44 180 19 200 28 220 10 240 26 260 11 280 20 300 4"
+                  ></path></svg
+                ><svg class="selection-frame" width="100%" height="100%">
+                  <rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="10"></rect>
+                </svg>
+              </div>
+              <p>Make this card as compact as the two next to it.</p>
+            </div>
+            <div class="request-inspector">
+              <dl class="request-list">
+                <div>
+                  <dt>instruction</dt>
+                  <dd>Make this card as compact as the two next to it.</dd>
+                </div>
+                <div>
+                  <dt>selection</dt>
+                  <dd>selection.png&nbsp; 412 × 188</dd>
+                </div>
+                <div>
+                  <dt>page</dt>
+                  <dd>orbit.example/usage</dd>
+                </div>
+                <div>
+                  <dt>source</dt>
+                  <dd>src/components/UsageCard.tsx:42</dd>
+                </div>
+                <div>
+                  <dt>worktree</dt>
+                  <dd>isolated worktree for orbit-web</dd>
+                </div>
+                <div>
+                  <dt>editor</dt>
+                  <dd>Codex, High effort</dd>
+                </div>
+                <div>
+                  <dt>order</dt>
+                  <dd>Edits to one project run in order, different projects side by side.</dd>
+                </div>
+                <div>
+                  <dt>deploy</dt>
+                  <dd>One edit and its retries, blocked when two edits overlap.</dd>
+                </div>
+                <div>
+                  <dt>stop</dt>
+                  <dd>Any request, from the progress circle.</dd>
+                </div>
+              </dl>
+              <div class="diff">
+                <div class="diff-title">UsageCard.tsx <span>+4 −6</span></div>
+                <!-- prettier-ignore -->
+                <pre
+                  aria-label="Sample diff reducing card padding and replacing a large chart with a sparkline"
+                ><code><span class="diff-line"><i>42</i>   return (</span>
+<span class="diff-line removed"><i>43</i> −   &lt;Card className="p-8"&gt;</span>
+<span class="diff-line removed"><i>44</i> −     &lt;CardTitle&gt;Monthly requests&lt;/CardTitle&gt;</span>
+<span class="diff-line removed"><i>45</i> −     &lt;div className="mt-6"&gt;</span>
+<span class="diff-line removed"><i>46</i> −       &lt;Metric value={requests} /&gt;</span>
+<span class="diff-line removed"><i>47</i> −     &lt;/div&gt;</span>
+<span class="diff-line removed"><i>48</i> −     &lt;RequestChart data={days} height={160} /&gt;</span>
+<span class="diff-line added"><i>43</i> +   &lt;Card className="p-4"&gt;</span>
+<span class="diff-line added"><i>44</i> +     &lt;CardTitle&gt;Monthly requests&lt;/CardTitle&gt;</span>
+<span class="diff-line added"><i>45</i> +     &lt;Metric value={requests} compact /&gt;</span>
+<span class="diff-line added"><i>46</i> +     &lt;Sparkline data={days} height={24} /&gt;</span>
+<span class="diff-line"><i>47</i>     &lt;/Card&gt;</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <button class="text-link developer-replay" type="button">Replay</button>
+        </div>
+      </section>
+      <section id="questions" class="questions-section container">
+        <h2>What leaves your Mac, and what Pointlet needs.</h2>
+        <div class="questions">
+          <div class="question">
+            <h3>
+              <button type="button" aria-expanded="true" aria-controls="answer-1" id="question-1">
+                Where does my code go?<span class="question-plus" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="answer" id="answer-1" role="region" aria-labelledby="question-1">
+              <div>
+                <p>
+                  To the coding agent you chose, through your own Codex or Claude Code account. Pointlet
+                  has no sign-in and no checkout.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="question">
+            <h3>
+              <button type="button" aria-expanded="true" aria-controls="answer-2" id="question-2">
+                What does the agent see?<span class="question-plus" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="answer" id="answer-2" role="region" aria-labelledby="question-2">
+              <div>
+                <p>
+                  The instruction, the selection, the page address without query or fragment, and source
+                  hints. For web pages it can also receive the visible page and the full document.
+                  Full-document capture masks form fields and marked private areas; the operating system
+                  capture cannot guarantee that all private content is hidden. Keep sensitive information
+                  off the page before you submit.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="question">
+            <h3>
+              <button type="button" aria-expanded="true" aria-controls="answer-3" id="question-3">
+                Can it break my project?<span class="question-plus" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="answer" id="answer-3" role="region" aria-labelledby="question-3">
+              <div>
+                <p>
+                  Edits happen in an isolated Git worktree. Keep never publishes or commits. Deploy acts
+                  only when you click it and stops if a reviewed file changed in the meantime. Worktrees
+                  isolate source code; they are not a sandbox for running project code.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="question">
+            <h3>
+              <button type="button" aria-expanded="true" aria-controls="answer-4" id="question-4">
+                What do I need?<span class="question-plus" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="answer" id="answer-4" role="region" aria-labelledby="question-4">
+              <div>
+                <p>
+                  macOS 14 or newer, Accessibility and Screen Recording permission, and Codex or Claude
+                  Code installed. A Git project is optional: without one you get a visual mock-up.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="closing" id="get">
+        <div class="container">
+          <h2>Point at the first thing you would change today.</h2>
+          <a class="button closing-cta" href="https://github.com/Yadheedhya06/pointlet"
+            ><span>Get Pointlet for Mac</span></a
+          >
+          <footer>
+            <div class="footer-facts"><span>MIT licence</span><span>macOS 14 or newer</span></div>
+            <a class="text-link" href="https://github.com/Yadheedhya06/pointlet">Source on GitHub</a>
+          </footer>
+        </div>
+        <div class="giant-wordmark" aria-hidden="true">
+          <span class="framed-word"
+            >point<svg width="100%" height="100%">
+              <rect x="2" y="2" width="calc(100% - 4px)" height="calc(100% - 4px)" rx="10"></rect></svg
+            ><svg class="closing-pointer" viewBox="0 0 80 108" aria-hidden="true">
+              <path d="M4 4v82l22-21 18 37 14-7-18-36h32Z" fill="#1F0E18"></path></svg></span
+          >let
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

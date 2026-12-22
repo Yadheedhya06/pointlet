@@ -2,3 +2,4 @@ packages/agents/src/generated/
 .private/
 .superpowers/
 dist/
+apps/site/vendor/
