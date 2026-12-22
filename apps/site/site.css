@@ -2307,7 +2307,6 @@ kbd {
     flex-direction: column;
   }
   .scene-track {
-    left: 52%;
     top: 128px;
   }
   .hero-details > p:first-child {
@@ -3186,6 +3185,11 @@ kbd {
   }
   .scene-pin .stage {
     transform: scale(var(--stage-scale)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 1000px) and (max-width: 1279px) {
+  .scene-track {
+    transform: translateX(calc(50vw + 40px));
   }
 }
 @media (max-height: 850px) and (min-width: 1000px) {
