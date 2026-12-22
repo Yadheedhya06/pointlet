@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "t3code": {
+    "repository": "https://github.com/pingdotgg/t3code",
+    "commit": "55c272ef908981041d076005097c894c5efcaede",
+    "reusedFiles": [
+      "apps/server/src/provider/model-manifest.json (metadata subset)"
+    ],
+    "noticesPreserved": true
+  },
+  "directDependencies": {
+    "@types/node": {
+      "version": "24.19.5",
+      "license": "MIT",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "@types/pngjs": {
+      "version": "6.0.5",
+      "license": "MIT",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "@types/react": {
+      "version": "19.3.4",
+      "license": "MIT",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "@types/react-dom": {
+      "version": "19.3.0",
+      "license": "MIT",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "ajv": {
+      "version": "8.20.0",
+      "license": "MIT",
+      "url": "ajv-validator/ajv",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "diff": {
+      "version": "9.0.0",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/kpdecker/jsdiff.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "electron": {
+      "version": "45.8.2",
+      "license": "MIT",
+      "url": "https://github.com/electron/electron",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "esbuild": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "url": "git+https://github.com/evanw/esbuild.git",
+      "notices": [
+        "LICENSE.md"
+      ],
+      "modifications": "none"
+    },
+    "magic-string": {
+      "version": "1.5.1",
+      "license": "MIT",
+      "url": "git+https://github.com/made-in-common/magic-string.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "playwright": {
+      "version": "1.66.1",
+      "license": "Apache-2.0",
+      "url": "git+https://github.com/microsoft/playwright.git",
+      "notices": [
+        "LICENSE",
+        "NOTICE",
+        "ThirdPartyNotices.txt"
+      ],
+      "modifications": "none"
+    },
+    "pngjs": {
+      "version": "7.0.0",
+      "license": "MIT",
+      "url": "git://github.com/pngjs/pngjs.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "postcss": {
+      "version": "8.5.35",
+      "license": "MIT",
+      "url": "postcss/postcss",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "prettier": {
+      "version": "3.10.3",
+      "license": "MIT",
+      "url": "prettier/prettier",
+      "notices": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md"
+      ],
+      "modifications": "none"
+    },
+    "react": {
+      "version": "19.3.1",
+      "license": "MIT",
+      "url": "https://github.com/react/react.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "react-dom": {
+      "version": "19.3.1",
+      "license": "MIT",
+      "url": "https://github.com/react/react.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "tsx": {
+      "version": "4.23.16",
+      "license": "MIT",
+      "url": "privatenumber/tsx",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "typescript": {
+      "version": "6.0.3",
+      "license": "Apache-2.0",
+      "url": "https://github.com/microsoft/TypeScript.git",
+      "notices": [
+        "LICENSE.txt",
+        "ThirdPartyNoticeText.txt"
+      ],
+      "modifications": "none"
+    },
+    "yaml": {
+      "version": "2.9.1",
+      "license": "ISC",
+      "url": "github:eemeli/yaml",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "zod": {
+      "version": "4.6.7",
+      "license": "MIT",
+      "url": "git+https://github.com/colinhacks/zod.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "vite": {
+      "version": "8.4.4",
+      "license": "MIT",
+      "url": "git+https://github.com/vitejs/vite.git",
+      "notices": [
+        "LICENSE.md"
+      ],
+      "modifications": "none"
+    },
+    "@vitejs/plugin-react": {
+      "version": "6.3.1",
+      "license": "MIT",
+      "url": "git+https://github.com/vitejs/vite-plugin-react.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "parse5": {
+      "version": "7.3.0",
+      "license": "MIT",
+      "url": "https://github.com/inikulin/parse5.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "minijinja-js": {
+      "version": "3.1.0",
+      "license": "Apache-2.0",
+      "url": "git+https://github.com/mitsuhiko/minijinja.git",
+      "notices": [],
+      "modifications": "none"
+    },
+    "@agentclientprotocol/sdk": {
+      "version": "0.16.1",
+      "license": "Apache-2.0",
+      "url": "git+https://github.com/agentclientprotocol/typescript-sdk.git",
+      "notices": [
+        "LICENSE"
+      ],
+      "modifications": "none"
+    },
+    "@anthropic-ai/claude-agent-sdk": {
+      "version": "0.3.353",
+      "license": "SEE LICENSE IN README.md",
+      "url": "https://github.com/anthropics/claude-agent-sdk-typescript.git",
+      "notices": [
+        "LICENSE.md",
+        "README.md"
+      ],
+      "modifications": "none"
+    }
+  }
+}

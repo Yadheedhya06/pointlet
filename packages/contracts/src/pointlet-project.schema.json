@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pointlet project configuration v1",
+  "description": "Proposed local project recipe. Secret values, arbitrary shell strings, and unknown fields are rejected. Runtime path, ownership, command, and permission checks are still required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "name",
+    "repository",
+    "frontend",
+    "browser",
+    "agent",
+    "design",
+    "validation",
+    "policy"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["localPath", "baseRef", "workspaceMode"],
+      "properties": {
+        "localPath": { "type": "string", "pattern": "^/", "maxLength": 4096 },
+        "baseRef": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "workspaceMode": { "const": "isolated-worktree" }
+      }
+    },
+    "frontend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "appRoot",
+        "framework",
+        "packageManager",
+        "install",
+        "start",
+        "route",
+        "preferredPort",
+        "readinessPath",
+        "environmentVariableNames"
+      ],
+      "properties": {
+        "appRoot": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        "framework": { "enum": ["react-vite", "next", "custom"] },
+        "packageManager": { "enum": ["pnpm", "npm", "yarn", "bun"] },
+        "install": { "anyOf": [{ "$ref": "#/$defs/command" }, { "type": "null" }] },
+        "start": { "$ref": "#/$defs/command" },
+        "route": { "type": "string", "pattern": "^/", "maxLength": 2048 },
+        "preferredPort": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+        "readinessPath": { "type": "string", "pattern": "^/", "maxLength": 2048 },
+        "environmentVariableNames": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+          "maxItems": 64
+        }
+      }
+    },
+    "browser": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lane", "channel", "profile"],
+      "properties": {
+        "lane": { "const": "controlled-chrome" },
+        "channel": { "const": "chrome" },
+        "profile": { "const": "app-owned" }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "model"],
+      "properties": {
+        "provider": { "enum": ["codex", "mock"] },
+        "model": {
+          "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 200 }, { "type": "null" }]
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokenPaths", "componentPaths", "guidance"],
+      "properties": {
+        "tokenPaths": { "$ref": "#/$defs/stringArray" },
+        "componentPaths": { "$ref": "#/$defs/stringArray" },
+        "guidance": { "$ref": "#/$defs/stringArray" }
+      }
+    },
+    "validation": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "executable", "args", "required"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "executable": { "type": "string", "minLength": 1, "maxLength": 4096 },
+          "args": { "$ref": "#/$defs/stringArray" },
+          "required": { "type": "boolean" }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maximumChangedFiles",
+        "maximumRepairAttempts",
+        "prohibitedPaths",
+        "screenshotHistory"
+      ],
+      "properties": {
+        "maximumChangedFiles": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "maximumRepairAttempts": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "prohibitedPaths": { "$ref": "#/$defs/stringArray" },
+        "screenshotHistory": { "enum": ["off", "session", "retained"] }
+      }
+    }
+  },
+  "$defs": {
+    "stringArray": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "type": "string", "maxLength": 4096 }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executable", "args"],
+      "properties": {
+        "executable": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        "args": { "$ref": "#/$defs/stringArray" }
+      }
+    }
+  }
+}

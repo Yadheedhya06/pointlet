@@ -1,0 +1,9 @@
+[
+ {"selector":"article:first-child","label":"Monthly requests","owner":"Card","definition":"src/components/Card.tsx","call":"src/pages/Dashboard.tsx","attribute":"variant","style":"src/styles/app.css","token":"src/styles/tokens.css","scope":"instance"},
+ {"selector":"article:nth-child(2)","label":"Active projects","owner":"Card","definition":"src/components/Card.tsx","call":"src/pages/Dashboard.tsx","attribute":"variant","scope":"instance"},
+ {"selector":".row button","label":"Continue","owner":"Button","definition":"src/components/Button.tsx","call":"src/components/StatsTable.tsx","attribute":"tone","style":"src/components/Button.module.css","scope":"instance"},
+ {"selector":"footer button","label":"Continue","owner":"Button","definition":"src/components/Button.tsx","call":"src/pages/Dashboard.tsx","attribute":"tone","scope":"instance"},
+ {"selector":"tbody tr","owner":"StatsTable","scope":"ambiguous"},
+ {"selector":".grid","style":"src/styles/app.css","scope":"layout"},
+ {"selector":"canvas","route":"/edge-cases","scope":"unresolved"}
+]

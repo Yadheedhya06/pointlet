@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "name": "Pointlet fixture",
+  "repository": {
+    "localPath": "/Users/you/Projects/pointlet/fixtures/react-vite",
+    "baseRef": "HEAD",
+    "workspaceMode": "isolated-worktree"
+  },
+  "frontend": {
+    "appRoot": ".",
+    "framework": "react-vite",
+    "packageManager": "pnpm",
+    "install": {"executable": "pnpm", "args": ["install", "--frozen-lockfile"]},
+    "start": {"executable": "pnpm", "args": ["dev", "--host", "127.0.0.1", "--port", "4317", "--strictPort"]},
+    "route": "/dashboard",
+    "preferredPort": 4317,
+    "readinessPath": "/dashboard",
+    "environmentVariableNames": []
+  },
+  "browser": {"lane": "controlled-chrome", "channel": "chrome", "profile": "app-owned"},
+  "agent": {"provider": "mock", "model": null},
+  "design": {
+    "tokenPaths": ["src/styles/tokens.css"],
+    "componentPaths": ["src/components"],
+    "guidance": ["project-conventions", "layout", "responsive", "accessibility"]
+  },
+  "validation": [
+    {"name": "typecheck", "executable": "pnpm", "args": ["typecheck"], "required": true},
+    {"name": "build", "executable": "pnpm", "args": ["build"], "required": true}
+  ],
+  "policy": {
+    "maximumChangedFiles": 5,
+    "maximumRepairAttempts": 1,
+    "prohibitedPaths": [".git/**", "**/.env*", "node_modules/**", "infra/**", "migrations/**"],
+    "screenshotHistory": "session"
+  }
+}

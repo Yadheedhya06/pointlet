@@ -1,0 +1,783 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f8;
+  --surface: white;
+  --text: #17202a;
+  --sub: #59636e;
+  --rule: #d9dfe4;
+  --accent: #2456c6;
+  --on: white;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15191d;
+    --surface: #1d2329;
+    --text: #eef1f4;
+    --sub: #adb7c1;
+    --rule: #3a444e;
+    --accent: #93b4ff;
+    --on: #10234d;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    14px/20px -apple-system,
+    system-ui;
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: 21px;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+  margin: 0 0 18px;
+}
+h2 {
+  font-size: 16px;
+  margin: 0 0 4px;
+  letter-spacing: -0.2px;
+}
+h3 {
+  font-size: 14px;
+  margin: 18px 0 8px;
+}
+.history {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 18px;
+}
+p {
+  margin: 8px 0;
+  color: var(--sub);
+}
+small,
+summary {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sub);
+}
+summary,
+button,
+select {
+  cursor: pointer;
+}
+.panel {
+  background: var(--surface);
+  padding: 14px 16px;
+  min-height: 100vh;
+}
+article .panel {
+  min-height: 0;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+header,
+.actions,
+.target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  justify-content: space-between;
+  -webkit-app-region: drag;
+}
+header button {
+  -webkit-app-region: no-drag;
+}
+.mark {
+  font-size: 19px;
+  vertical-align: -1px;
+  color: var(--accent);
+}
+.actions {
+  justify-content: flex-end;
+  margin: 10px 0;
+}
+.actions small {
+  margin-right: auto;
+}
+.target {
+  margin: 12px 0;
+  gap: 12px;
+}
+.target img {
+  width: 80px;
+  height: 52px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  object-fit: contain;
+  background: white;
+}
+.large {
+  max-width: 100%;
+  display: block;
+  margin: 8px 0;
+}
+button,
+select,
+textarea {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font:
+    500 13px -apple-system,
+    system-ui;
+  color: var(--text);
+  background: var(--surface);
+  min-height: 34px;
+  padding: 6px 11px;
+}
+textarea {
+  display: block;
+  resize: vertical;
+  min-height: 78px;
+  width: 100%;
+  font:
+    14px/20px -apple-system,
+    system-ui;
+  padding: 10px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.primary {
+  color: var(--on);
+  background: var(--accent);
+  border-color: transparent;
+}
+.link,
+.dismiss {
+  border: 0;
+  color: var(--sub);
+  padding: 4px 6px;
+  background: none;
+}
+.dismiss {
+  font-size: 19px;
+  vertical-align: -1px;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+details {
+  margin-top: 10px;
+}
+pre {
+  font:
+    12px/18px ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow: auto;
+  padding: 12px;
+  background: var(--bg);
+  max-height: 460px;
+}
+.issue {
+  border-left: 3px solid #d89030;
+  padding-left: 10px;
+}
+.measurement {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+body.isPrompt {
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+.isPrompt .panel {
+  border-radius: 14px;
+  max-height: 100vh;
+  overflow: auto;
+}
+.isPrompt #app {
+  --lift: 0 2px 6px rgb(9 16 24/0.16), 0 1px 2px rgb(9 16 24/0.12);
+  --soft: color-mix(in srgb, var(--text) 7%, var(--surface));
+}
+.composer,
+.progressBox,
+.choose {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--text) 17%, var(--surface));
+  border-radius: 24px;
+  margin: 4px 7px;
+  box-shadow: var(--lift);
+}
+.composer {
+  position: relative;
+}
+.bar,
+.progressLine,
+.linkRow,
+.progressBox form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bar {
+  height: 46px;
+  padding: 0 8px 0 18px;
+}
+.bar textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 40px;
+  color: var(--text);
+  background: none;
+  border: 0;
+  outline: none;
+  font:
+    400 15px/22px -apple-system,
+    system-ui;
+  padding: 9px 0;
+  resize: none;
+  white-space: nowrap;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.bar textarea::placeholder {
+  color: var(--sub);
+  opacity: 1;
+}
+.composer button,
+.progressBox button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+.bar > .model,
+.bar > .projectPicker {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex: none;
+}
+.providerLogo {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+@media (prefers-color-scheme: dark) {
+  .providerLogo.codex {
+    filter: invert(1);
+  }
+}
+.bar > .model:hover,
+.bar > .model[aria-expanded='true'] {
+  background: var(--soft);
+}
+.bar > .projectPicker {
+  color: var(--sub);
+}
+.bar > .projectPicker[data-linked='true'] {
+  color: light-dark(#b71362, #ff73ac);
+}
+.projectPicker[data-linked='true'] svg {
+  fill: currentColor;
+  fill-opacity: 0.14;
+}
+.bar > .projectPicker:hover {
+  background: var(--soft);
+}
+.shotPath {
+  max-width: 56%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: right;
+  color: var(--sub);
+}
+.barMessage {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sub);
+  padding: 0 18px 9px;
+}
+.choose {
+  position: absolute;
+  top: 52px;
+  right: -1px;
+  margin: 0;
+  display: flex;
+  width: 100%;
+  height: min(356px, calc(100vh - 68px));
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: left;
+}
+.chooseRail {
+  width: 100px;
+  flex: none;
+  background: var(--bg);
+  border-right: 1px solid var(--rule);
+  padding: 10px 7px;
+}
+.choose button {
+  font-weight: 450;
+  font-size: 13px;
+  line-height: 18px;
+  min-height: 30px;
+  padding: 5px 10px;
+  width: 100%;
+  justify-content: space-between;
+}
+.choose button:hover,
+.choose button[aria-pressed='true'] {
+  background: var(--soft);
+  filter: none;
+}
+.choose button + button {
+  margin-top: 2px;
+}
+.choose button[aria-pressed='true'] {
+  font-weight: 600;
+}
+.choose button b {
+  font-size: 14px;
+  color: var(--accent);
+}
+.chooseBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  padding: 7px;
+}
+.choose input,
+.progressBox input,
+.extensionSearch {
+  font:
+    14px -apple-system,
+    system-ui;
+  border: none;
+  background: var(--bg);
+  border-radius: 9px;
+  color: var(--text);
+  padding: 8px 10px;
+  min-width: 0;
+}
+.choose input {
+  margin: 3px 3px 6px;
+}
+.choose input::placeholder,
+.progressBox input::placeholder {
+  color: var(--sub);
+}
+.choose .providerTabs {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0 2px 7px;
+  border-bottom: 1px solid var(--rule);
+}
+.providerTabs button {
+  width: auto;
+  margin: 0 !important;
+  gap: 5px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.providerTabs img,
+.progressLine img {
+  width: 16px;
+  height: 16px;
+}
+.choose .options {
+  min-height: 0;
+  overflow: auto;
+  flex: 1;
+  padding: 4px 2px;
+}
+.choose .options small {
+  font-size: 11px;
+  display: block;
+  font-weight: 400;
+  text-align: left;
+}
+.choose .options button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.choose .effort > small {
+  padding: 4px 9px 6px;
+}
+.choose .effort button {
+  min-height: 27px;
+  padding: 4px 9px;
+}
+.choose .effort button + small {
+  border-top: 1px solid var(--rule);
+  margin-top: 5px;
+  padding-top: 8px;
+}
+.progressBox {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.progressLine {
+  height: 48px;
+  padding: 0 10px 0 16px;
+  gap: 7px;
+}
+.progressLine strong {
+  font-weight: 500;
+  font-size: 13px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.progressBox button {
+  padding: 6px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  background: var(--soft);
+  flex: none;
+}
+.progressBox .closeNote {
+  font-size: 18px;
+  background: transparent;
+  width: 23px;
+  color: var(--sub);
+}
+.progressBox .linkRow,
+.progressBox form {
+  padding: 0 15px 11px;
+  gap: 8px;
+}
+.progressBox input {
+  flex: 1;
+}
+.progressBox .track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--rule);
+}
+.progressBox .track i {
+  display: block;
+  height: 100%;
+  width: 36%;
+  border-radius: 4px;
+  background: var(--accent);
+  animation: sweep 1.65s ease-in-out infinite alternate;
+}
+@keyframes sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(178%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progressBox .track i {
+    animation: none;
+    width: 100%;
+  }
+}
+.panel .reply {
+  white-space: pre-wrap;
+  max-height: 100px;
+  overflow-y: auto;
+  color: var(--text);
+}
+
+.progressBox .suggestion {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.providerTabs:has(button:nth-child(3)) button {
+  font-size: 11px;
+  gap: 3px;
+  padding: 4px 5px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .providerLogo.grok {
+    filter: invert(1);
+  }
+}
+.providerTabs {
+  flex-wrap: wrap;
+}
+
+.reviewBox {
+  border-color: color-mix(in srgb, #f52f86 52%, var(--surface));
+  border-radius: 23px;
+}
+.reviewBox .progressLine {
+  height: 44px;
+  padding: 0 9px 0 15px;
+  gap: 5px;
+}
+.reviewBox .captureButton {
+  background: none;
+  padding: 6px 4px;
+  gap: 7px;
+  flex: 1;
+  justify-content: flex-start;
+}
+.reviewBox .captureButton:hover {
+  color: light-dark(#a11153, #ff87bb);
+}
+.progressBox.success {
+  color: light-dark(#075d38, #81efb7);
+}
+.progressBox.success:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #30cd83;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progressBox.success:after {
+    animation: expand 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes expand {
+    from {
+      transform: scaleX(0.02);
+    }
+  }
+}
+.progressBox [data-action='deploy'] {
+  color: #fff;
+  background: #c21965;
+  font-weight: 600;
+}
+.progressBox [data-action='deploy']:hover {
+  background: #a11153;
+}
+.progressBox [data-action='deploy'][aria-disabled='true'] {
+  color: var(--sub);
+  background: var(--soft);
+  cursor: help;
+}
+.reviewBox .closeNote {
+  width: 19px;
+}
+.chooseRail {
+  display: flex;
+  flex-direction: column;
+}
+.chooseRail .refreshModels {
+  order: 3;
+  margin-top: auto;
+  color: var(--sub);
+  font-size: 12px;
+}
+.choose .providerTabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex: none;
+}
+.choose .providerTabs button {
+  flex: none;
+  width: auto;
+  white-space: nowrap;
+}
+.choose .modelHint {
+  font-size: 10px;
+  color: var(--sub);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.choose .options:not(.effort) button {
+  min-height: 36px;
+}
+@media (prefers-color-scheme: dark) {
+  .providerLogo:is(.copilot, .pi, .opencode) {
+    filter: invert(1);
+  }
+}
+
+.orb {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 6px auto;
+  background: var(--surface);
+  box-shadow:
+    var(--lift),
+    inset 0 0 0 1px var(--rule);
+  border-radius: 50%;
+  border: 0;
+  color: var(--text);
+  font:
+    600 16px/1 -apple-system,
+    system-ui;
+  font-variant-numeric: tabular-nums;
+  animation: arrive 0.34s cubic-bezier(0.2, 0.8, 0.25, 1.2);
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(transparent 20%, #ed277955 65%, #f62e88 94%, #ffbbd9 99%, transparent);
+  mask: radial-gradient(closest-side, transparent 87%, black 91%);
+  animation: orbit 1.3s linear infinite;
+}
+.orb i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #f33e4e;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  right: 0;
+  top: 0;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(-6px) scale(0.74);
+    opacity: 0;
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 42% round 26px);
+  }
+  to {
+    clip-path: inset(0 round 26px);
+  }
+}
+.activityBar {
+  animation: unfold 0.2s ease-out;
+  border-radius: 26px;
+}
+.progressLine .activityTitle {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background: transparent;
+  padding: 8px 3px;
+}
+.editList {
+  height: calc(100vh - 12px);
+  display: flex;
+  flex-direction: column;
+}
+.editList header {
+  padding: 10px 14px 7px 18px;
+  -webkit-app-region: no-drag;
+}
+.editList header b {
+  margin-right: auto;
+}
+.editRows {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.editRows article {
+  padding: 6px 14px 7px 18px;
+  border-top: 1px solid var(--rule);
+  min-height: 92px;
+}
+.editLabel,
+.editButtons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.editLabel strong,
+.editRows small,
+.editButtons span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+.editLabel strong {
+  font-weight: 550;
+  font-size: 13px;
+}
+.editLabel img {
+  width: 16px;
+  height: 16px;
+}
+.editRows small {
+  display: block;
+  line-height: 18px;
+  color: var(--sub);
+}
+.editButtons span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.editList button {
+  padding: 5px 9px;
+}
+.editList button:not([data-action='deploy']):hover,
+.reviewBox button:not([data-action='deploy']):hover {
+  background: var(--rule);
+}
+.editList button[data-action='discard'] {
+  color: var(--sub);
+  background: none;
+}
+.editList button[data-action='discard']:hover {
+  color: light-dark(#a11153, #ff87bb);
+}
+.reviewBox .progressLine button {
+  white-space: nowrap;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.reviewBox:has([data-action='previous']) .captureButton {
+  font-size: 0;
+  gap: 0;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .orbit,
+  .activityBar {
+    animation: none;
+  }
+}
