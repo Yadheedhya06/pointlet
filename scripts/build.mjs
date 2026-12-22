@@ -7,7 +7,7 @@ const bundle = (entry, out, platform = 'node') =>
     entryPoints: [entry],
     outfile: 'dist/' + out,
     platform,
-    loader: { '.svg': 'dataurl' },
+    loader: { '.svg': 'dataurl', '.woff2': 'dataurl' },
     bundle: true,
     packages: platform === 'node' ? 'external' : 'bundle',
     target: 'es2023',

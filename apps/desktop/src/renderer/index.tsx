@@ -214,6 +214,9 @@ function App() {
             <Icon name="Projects" size={20} />
           </button>
           <Chooser v={v} send={send} focus={() => input.current?.focus()} />
+          <kbd aria-hidden="true" className="enterHint">
+            ↵
+          </kbd>
         </div>
         {reason && (
           <div className="barMessage" role="alert">
@@ -233,7 +236,7 @@ function App() {
         <div>
           {small && (
             <button className="link" data-action="conversation" onClick={() => send('conversation')}>
-              Conversation ↗
+              Conversation
             </button>
           )}
           {small && (
@@ -300,11 +303,11 @@ function App() {
             />
           )}
           <div className="actions">
-            <small>{v.provider}</small>
+            <small className="data">{v.provider}</small>
             {action('select', 'Reselect')}
             {canSend && (
               <button data-action="apply" className="primary" disabled={disabled} onClick={apply}>
-                Apply ⌘↵
+                Apply <kbd>⌘↵</kbd>
               </button>
             )}
           </div>
@@ -361,7 +364,7 @@ function App() {
       )}
       {c && (
         <details>
-          <summary>Details · {v.resolution?.confidence}</summary>
+          <summary>Details, {v.resolution?.confidence}</summary>
           <p>Session {v.session}</p>
           {v.previewImage && <img className="large" src={v.previewImage} alt="Selected region" />}
           {v.after && <img className="large" src={v.after} alt="Result before Undo" />}
@@ -402,10 +405,10 @@ function App() {
           </h3>
           {item.model && (
             <small>
-              {item.provider === 'claude' ? 'Claude Code · ' : ''}
+              {item.provider === 'claude' ? 'Claude Code, ' : ''}
               {item.model}
-              {item.tier ? ' · ' + item.tier : ''}
-              {item.effort && ' · ' + item.effort + ' effort'}
+              {item.tier ? ', ' + item.tier : ''}
+              {item.effort && ', ' + item.effort + ' effort'}
             </small>
           )}
           <p>{item.instruction}</p>
@@ -418,14 +421,35 @@ function App() {
           )}
           {item.checks?.checks.map((x) => (
             <p key={x.name}>
-              {x.name} · {x.status} · {x.summary}
+              {x.name}, {x.status}, {x.summary}
             </p>
           ))}
           {item.issue && <p>{errors[item.issue] ?? item.issue}</p>}
           <details>
             <summary>Source diff and checkpoint</summary>
             <small>{item.checkpoint}</small>
-            <pre>{item.diff}</pre>
+            <pre>
+              {item.diff
+                ?.replace(/\n$/, '')
+                .split('\n')
+                .map((line, i) => (
+                  <span
+                    key={i}
+                    className={
+                      'diffLine ' +
+                      (line.startsWith('+')
+                        ? 'diffAdded'
+                        : line.startsWith('-')
+                          ? 'diffRemoved'
+                          : line.startsWith('@@')
+                            ? 'diffHunk'
+                            : '')
+                    }
+                  >
+                    {line || <br />}
+                  </span>
+                ))}
+            </pre>
             {item.undo && <pre>{JSON.stringify(item.undo, null, 2)}</pre>}
           </details>
         </section>

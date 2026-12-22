@@ -74,7 +74,7 @@ export function install() {
       height: bounds.height + 'px',
       zIndex: '2147483647',
       pointerEvents: 'none',
-      outline: review ? '2px dashed #f52f86' : '1.5px dashed #2456c6',
+      outline: review ? '2px dashed #f52f86' : '1.5px dashed #f52f86',
       outlineOffset: '1px',
       borderRadius: '4px',
       boxShadow: '0 0 0 3px #ffffff90',
@@ -228,9 +228,9 @@ export function install() {
         'position:fixed;inset:0;z-index:2147483647;cursor:crosshair;touch-action:none;user-select:none;'
       const shadow = layer.attachShadow({ mode: 'closed' })
       outline.style.cssText =
-        'position:fixed;pointer-events:none;outline:2px solid #2456c6;box-shadow:0 0 0 3px white;border-radius:4px;background:#2456c60d'
+        'position:fixed;pointer-events:none;outline:2px solid #f52f86;box-shadow:0 0 0 3px white;border-radius:4px;background:#f52f860d'
       hint.style.cssText =
-        'position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#17202a;color:white;font:500 13px system-ui;padding:8px 14px;border-radius:9px;white-space:nowrap'
+        'position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#1F0E18;color:white;font:500 13px system-ui;padding:8px 14px;border-radius:9px;white-space:nowrap'
       hint.setAttribute('role', 'status')
       hint.textContent = 'Select something to change  ·  Drag for a region  ·  Esc to cancel'
       shadow.append(outline, hint)
