@@ -1,3 +1,4 @@
+import pointlet from './brands/pointlet.svg'
 const paths = {
   capture: 'M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4',
   Home: 'm3 10 9-7.5 9 7.5v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z',
@@ -42,21 +43,5 @@ export function Icon({ name, size = 18 }: { name: keyof typeof paths; size?: num
   )
 }
 export function Mark() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-      <rect
-        x="3"
-        y="3"
-        width="17"
-        height="17"
-        rx="2"
-        fill="none"
-        stroke="var(--pink)"
-        strokeWidth="2"
-        strokeDasharray="2 3"
-        strokeLinecap="round"
-      />
-      <path d="m15 14 8 3-3 1.5-1.5 4z" fill="var(--pink)" />
-    </svg>
-  )
+  return <img src={pointlet} width="24" height="24" alt="" />
 }

@@ -4,7 +4,7 @@ Start with the [setup instructions](../README.md#try-the-sample-project).
 
 ## Open settings when you need them
 
-Choose **Open Pointlet** from the target icon in the Mac menu bar. Home shows the account tier, selection shortcut, screenshot folder, connected project and AI tools. The active editor is marked **In use**. Other usable editors are marked **Available**. Apps without an active adapter are marked **Detected**. Profile and custom UI skill preferences are local. Basic is informational. There is no checkout or Pointlet sign-in.
+Choose **Open Pointlet** from the pink **p** icon in the Mac menu bar. Home shows the account tier, selection shortcut, screenshot folder, connected project and AI tools. The active editor is marked **In use**. Other usable editors are marked **Available**. Apps without an active adapter are marked **Detected**. Profile and custom UI skill preferences are local. Basic is informational. There is no checkout or Pointlet sign-in.
 
 **Skills** and **Plugins** show local tools for UI and UX work, including user research, usability testing, accessibility, interface design and frontend implementation. Pointlet checks names, descriptions and tags locally when you open each page. It lists a plugin if the plugin itself or one of its skills qualifies. Each skill qualifies separately. Cached entries are labeled. A tool with too little descriptive metadata can be missed. Authors can add a specific tag like `ux-research` or `ui-design` to help Pointlet recognize it. This filter only affects what appears in Pointlet. It leaves installed tools and provider permissions unchanged.
 
