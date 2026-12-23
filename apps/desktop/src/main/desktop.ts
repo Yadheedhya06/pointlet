@@ -46,11 +46,10 @@ import {
 import { defaultChoice, resolveChoice, type Choice } from '../../../../packages/agents/src/catalog'
 import { inventory } from '../../../../packages/agents/src/inventory'
 import { showProgress } from './promptWindow'
-import { app, globalShortcut, Menu, Tray, screen, ipcMain, nativeImage, powerMonitor } from 'electron'
+import { app, globalShortcut, Menu, Tray, screen, ipcMain, powerMonitor } from 'electron'
 import { join } from 'node:path'
 import { realpathSync, existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { z } from 'zod'
-import { PNG } from 'pngjs'
 import { background, prepare } from '../../../../packages/workspaces/src/projectProfile'
 import { SiteProjects } from '../../../../packages/workspaces/src/siteProject'
 import { startPreview } from '../../../../packages/workspaces/src/previewSupervisor'
@@ -107,22 +106,6 @@ const action = z.strictObject({
   text: z.string().optional(),
   key: z.string().uuid().optional(),
 })
-function icon() {
-  const png = new PNG({ width: 36, height: 36 })
-  for (let y = 0; y < 36; y++)
-    for (let x = 0; x < 36; x++) {
-      const r = Math.hypot(x - 17.5, y - 17.5)
-      if (
-        (r > 11 && r <= 14.5) ||
-        r < 5 ||
-        (Math.min(Math.abs(x - 17.5), Math.abs(y - 17.5)) < 1.6 && r >= 9)
-      )
-        png.data[(y * 36 + x) * 4 + 3] = 255
-    }
-  const i = nativeImage.createFromBuffer(PNG.sync.write(png), { scaleFactor: 2 })
-  i.setTemplateImage(true)
-  return i
-}
 export type Desktop = Awaited<ReturnType<typeof boot>>
 export async function boot(
   opts: {
@@ -141,7 +124,7 @@ export async function boot(
   if (!app.requestSingleInstanceLock()) throw Error('WORKSPACE_BUSY')
   await app.whenReady()
   app.dock?.hide()
-  const tray = new Tray(icon())
+  const tray = new Tray(join(__dirname, 'tray.png'))
   tray.setToolTip('Pointlet')
   tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Preparing Pointlet…', enabled: false }]))
   app.on('window-all-closed', () => {})
