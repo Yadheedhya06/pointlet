@@ -1,8 +1,12 @@
 import { createTryIt } from './interaction.js'
+import { createStory } from './story.js'
 import { setupSequences } from './sequences.js'
 const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)')
 const reduced = reducedQuery.matches
 const narrowQuery = matchMedia('(max-width: 999px)')
+const pinnedQuery = matchMedia(
+  '(max-width: 999px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)',
+)
 const fine = matchMedia('(hover: hover) and (pointer: fine)')
 const root = document.documentElement
 const hero = document.querySelector('.hero')
@@ -44,6 +48,66 @@ function renderStage(step) {
 steps.forEach((step) => {
   step.querySelector('.mobile-stage').replaceChildren(renderStage(Number(step.dataset.step)))
 })
+const track = document.querySelector('.scene-track')
+const how = document.querySelector('#how')
+const probe = document.createElement('div')
+probe.style.cssText = 'position:fixed;height:100svh;width:0;visibility:hidden;pointer-events:none'
+document.body.append(probe)
+let camera = null
+let storyOn = false
+let storyStep = null
+let introHolding = false
+const story = createStory({
+  stage: mainStage,
+  request,
+  reduced,
+  setProgress(value) {
+    sceneProgress = value
+    pin.style.setProperty('--frame-progress', value)
+    schedule()
+  },
+})
+// Sizes below 1000px. 100svh keeps the scale still when mobile browser bars collapse.
+function readCamera() {
+  const phone = innerWidth < 600
+  const svh = probe.getBoundingClientRect().height
+  const [width, height] = phone ? [440, 432] : [820, 570]
+  const gutter = phone ? 20 : 32
+  return {
+    svh,
+    width,
+    height,
+    heroLeft: phone ? 30 : gutter,
+    heroScale: phone
+      ? Math.min(1, (innerWidth - 44) / width)
+      : Math.min(0.85, (innerWidth - 64) / width),
+    storyScale: Math.min((innerWidth - 2 * gutter) / width, (0.46 * svh) / height),
+    pinnedTop: (phone ? 72 : 80) + 12,
+    sceneGap: phone ? 56 : 72,
+  }
+}
+function measure() {
+  camera = readCamera()
+  const { width, height, heroScale, storyScale, sceneGap } = camera
+  for (const name of ['--scene-row', '--pin-height', '--story-tail']) root.style.removeProperty(name)
+  for (const name of ['--scene-x', '--flat']) pin.style.removeProperty(name)
+  if (pinnedQuery.matches) {
+    root.style.setProperty('--pin-height', `${storyScale * height}px`)
+    root.style.setProperty('--scene-row', `${heroScale * height + sceneGap}px`)
+    // The pin lets go exactly when the last step's copy does.
+    const tail = steps.at(-1).querySelector('.step-copy').offsetHeight
+    root.style.setProperty(
+      '--story-tail',
+      `${tail + 16 + parseFloat(getComputedStyle(how).paddingBottom)}px`,
+    )
+  }
+  document.querySelectorAll('.mobile-stage').forEach((frame) => {
+    const scale = Math.min(1, frame.clientWidth / width)
+    frame.style.height = `${scale * height}px`
+    frame.querySelector('.stage').style.setProperty('--stage-scale', scale)
+  })
+  schedule()
+}
 function canTry() {
   return (
     !reduced &&
@@ -71,15 +135,20 @@ function schedule() {
 }
 function update(now) {
   frameId = 0
-  const elapsed = lastTime ? now - lastTime : 16
+  // Time spent waiting for the stage to come into view does not count.
+  const elapsed = lastTime && !introHolding ? now - lastTime : 16
   lastTime = now
   if (document.hidden) return
   // Read all geometry before any style mutations.
+  const pinRect = pin.getBoundingClientRect()
+  const trackRect = track.getBoundingClientRect()
+  const railRect = document.querySelector('.story-rail').getBoundingClientRect()
   const heroRect = hero.getBoundingClientRect()
-  const howRect = document.querySelector('#how').getBoundingClientRect()
+  const howRect = how.getBoundingClientRect()
   const rects = steps.map((s) => s.getBoundingClientRect())
   const cardRect = target.getBoundingClientRect()
   const reviewRect = mainStage.querySelector('.review-toolbar').getBoundingClientRect()
+  const promptRect = mainStage.querySelector('.prompt-bar').getBoundingClientRect()
   const stageRect = mainStage.querySelector('.browser-body').getBoundingClientRect()
   const layerRect = layer.getBoundingClientRect()
   const ctaRect = document.querySelector('.hero-cta').getBoundingClientRect()
@@ -100,14 +169,10 @@ function update(now) {
     tiltY += vy
     moving =
       Math.abs(vx) + Math.abs(vy) + Math.abs(pointerX - tiltX) + Math.abs(pointerY - tiltY) > 0.015
-    const flat = narrowQuery.matches ? 0 : Math.min(1, Math.max(0, scrollY / (innerHeight * 0.8)))
+    let flat = narrowQuery.matches ? 0 : Math.min(1, Math.max(0, scrollY / (innerHeight * 0.8)))
     const content = Math.min(1280, innerWidth - 64)
     const baseScale =
-      innerWidth < 600
-        ? 0.47
-        : innerWidth < 1000
-          ? Math.min(0.85, (innerWidth - 64) / 820)
-          : Math.min(1, Math.max(0.65, (innerHeight - 360) / 570))
+      innerWidth < 1000 ? camera.heroScale : Math.min(1, Math.max(0.65, (innerHeight - 360) / 570))
     const storyScale = (content * 7) / 12 / 820
     const heroLeft = innerWidth / 2 + 12,
       storyLeft = (innerWidth - content) / 2 + (content * 5) / 12
@@ -136,10 +201,33 @@ function update(now) {
       `${((narrowQuery.matches ? -12 : -22) + tiltX) * (1 - flat) * (1 - easedFace)}deg`,
     )
     pin.style.setProperty('--stage-scale', narrowQuery.matches ? baseScale : sceneScale)
+    if (pinnedQuery.matches) {
+      const { svh, width, heroLeft, storyScale, pinnedTop } = camera
+      const travel = Math.max(1, trackRect.top + scrollY - pinnedTop)
+      const distance = Math.min(0.45 * svh, travel * 0.9)
+      flat = Math.max(0, Math.min(1, 1 - (travel - scrollY) / distance))
+      const storyLeft = (innerWidth - width * storyScale) / 2
+      pin.style.setProperty('--flat', flat)
+      pin.style.setProperty('--explode', 1 - flat)
+      pin.style.setProperty('--stage-scale', baseScale + (storyScale - baseScale) * flat)
+      pin.style.setProperty('--tilt-x', `${8 * (1 - flat)}deg`)
+      pin.style.setProperty('--tilt-y', `${-12 * (1 - flat)}deg`)
+      pin.style.setProperty('--scene-x', `${heroLeft + (storyLeft - heroLeft) * flat}px`)
+    }
     pin.classList.toggle('is-flat', flat > 0.96)
     layer.style.opacity = String(1 - flat)
-    if (!introDone && heroVisible) {
-      introTime += elapsed
+    if (!introDone && !heroVisible) finishIntro()
+    if (!introDone) {
+      const visiblePart = Math.max(
+        0,
+        Math.min(innerHeight, stageRect.bottom) - Math.max(0, stageRect.top),
+      )
+      introHolding = pinnedQuery.matches && introTime === 1900 && visiblePart < stageRect.height * 0.45
+      if (!introHolding)
+        introTime =
+          pinnedQuery.matches && introTime < 1900
+            ? Math.min(1900, introTime + elapsed)
+            : introTime + elapsed
       root.classList.toggle('loading-intro', introTime < 700)
       root.classList.toggle('stage-entering', introTime < 1100)
       if (introTime >= 1100) {
@@ -171,7 +259,13 @@ function update(now) {
         mainStage.querySelector('.request-text').textContent = request
       }
     }
-    if (!narrowQuery.matches && howRect.top < innerHeight * 0.68) {
+    // Measured from where the pin comes to rest, so the hero demo is not cut short on the way up.
+    const pinnedBottom = camera.pinnedTop + camera.storyScale * camera.height
+    const storyLine = pinnedBottom + 0.5 * (innerHeight - pinnedBottom)
+    const nextStoryOn = pinnedQuery.matches
+      ? howRect.top < storyLine
+      : !narrowQuery.matches && howRect.top < innerHeight * 0.68
+    if (nextStoryOn) {
       if (!introDone) finishIntro()
       let closest = 0,
         distance = Infinity
@@ -183,25 +277,50 @@ function update(now) {
         }
       })
       if (interaction.active || pin.classList.contains('trying')) interaction.cancel()
-      activeStep = closest + 1
+      activeStep = pinnedQuery.matches
+        ? rects.reduce((step, rect, i) => (rect.top <= storyLine ? i + 1 : step), 0)
+        : closest + 1
       setState(activeStep)
-    } else if (introDone && !narrowQuery.matches) {
-      activeStep = 0
-      setState(4)
+      if (!storyOn || storyStep !== activeStep) story.enter(activeStep)
+      storyStep = activeStep
+    } else {
+      if (storyOn) story.leave()
+      storyStep = null
+      if (introDone) {
+        activeStep = 0
+        setState(4)
+      }
     }
+    storyOn = nextStoryOn
     mainStage.querySelector('.progress-circle svg').style.animationPlayState =
       howRect.bottom > 0 && howRect.top < innerHeight ? 'running' : 'paused'
   }
   steps.forEach((s, i) =>
-    s.classList.toggle('is-active', reduced || narrowQuery.matches || i + 1 === activeStep),
+    s.classList.toggle(
+      'is-active',
+      reduced || (narrowQuery.matches && !pinnedQuery.matches) || i + 1 === activeStep,
+    ),
   )
   keyHeld = interaction.held
   pin.classList.toggle('can-try', canTry())
-  document
-    .querySelector('.story-steps')
-    .style.setProperty('--story-progress', Math.max(0, (activeStep - 1) / 4))
+  // Docked copy: the rail fills exactly to the current number.
+  const railProgress = pinnedQuery.matches
+    ? Math.min(1, Math.max(0, (pinRect.bottom + 24 - railRect.top) / railRect.height))
+    : Math.max(0, (activeStep - 1) / 4)
+  document.querySelector('.story-steps').style.setProperty('--story-progress', railProgress)
   pin.style.setProperty('--press', keyHeld ? 1 : press)
   const renderVisible = heroVisible && (!pin.classList.contains('is-flat') || reduced)
+  // While the hero types, the cursor slides below the prompt so it never covers the words.
+  let aside = null
+  if (!introDone && state === 2) {
+    const t = Math.min(1, (introTime - 3100) / 300)
+    const eased = t * t * (3 - 2 * t)
+    const x = Math.min(promptRect.right, innerWidth - 24) - 64
+    aside = {
+      x: cardRect.right + (x - cardRect.right) * eased,
+      y: cardRect.bottom + (promptRect.bottom + 10 - cardRect.bottom) * eased,
+    }
+  }
   if (objects && renderVisible && (!reduced || lastDraw === 0)) {
     objects.render({
       bounds: layerRect,
@@ -212,7 +331,10 @@ function update(now) {
       visible: renderVisible,
       pointer:
         interaction.pointer ||
-        (introDone && !interaction.active ? { x: reviewRect.right + 16, y: reviewRect.top + 8 } : null),
+        aside ||
+        (introDone && !interaction.active && state >= 4
+          ? { x: reviewRect.right + 16, y: reviewRect.top + 8 }
+          : null),
     })
     lastDraw = now
   } else if (!objects) {
@@ -228,7 +350,7 @@ function update(now) {
     fallbackKey.style.width = `${135 * scale}px`
     fallbackKey.style.height = `${135 * scale}px`
   }
-  if ((!introDone && heroVisible) || moving) schedule()
+  if ((!introDone && !introHolding) || moving) schedule()
 }
 function finishIntro() {
   introDone = true
@@ -257,7 +379,7 @@ addEventListener(
   },
   { passive: true },
 )
-addEventListener('resize', schedule, { passive: true })
+addEventListener('resize', measure, { passive: true })
 addEventListener('pointermove', (e) => {
   if (!fine.matches || reduced || interaction.held || !heroVisible) return
   pointerX = (e.clientX / innerWidth - 0.5) * 12
@@ -283,6 +405,7 @@ document.addEventListener('visibilitychange', () => {
   }
 })
 reducedQuery.addEventListener('change', () => location.reload())
+pinnedQuery.addEventListener('change', measure)
 
 setupSequences(reduced)
 import('./hero3d.js')
@@ -296,5 +419,5 @@ import('./hero3d.js')
     interaction.setWebGL(false)
     schedule()
   })
-document.fonts.ready.then(schedule)
-schedule()
+document.fonts.ready.then(measure)
+measure()
