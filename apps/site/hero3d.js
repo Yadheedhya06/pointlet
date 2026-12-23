@@ -200,7 +200,7 @@ export function createHeroObjects(layer, { reduced = false } = {}) {
       )
       cursor.scale.setScalar(scale)
       const cornerX = stage.left - bounds.left + 12 * scale
-      const keyX = small ? Math.max(44 - bounds.left, cornerX) : cornerX
+      const keyX = innerWidth < 1000 ? Math.max(84 * scale - bounds.left, cornerX) : cornerX
       const keyY = stage.bottom - bounds.top - 20 * scale
       key.position.set(keyX - width / 2, height / 2 - keyY - press * 6, 70 - press * 6)
       key.scale.setScalar(scale * 1.25)
